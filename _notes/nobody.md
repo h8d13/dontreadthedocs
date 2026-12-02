@@ -174,6 +174,8 @@ Let's do the basic math:
 
 5 MiB × 100,000 affected machines × 10 releases a year comes to about 5 TB a year.
 
+(These numbers are illustrative of course, but should be much HIGHER in reality.)
+
 And also kind of makes for leaner, more explicit systems, in my opinion.
 
 For instance ones that are commonly used in containers, CI, or even just frequently
