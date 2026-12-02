@@ -16,6 +16,8 @@ tags: [arch]
 - **Immutable-ish with safety mechanisms:** still an image, but writable like a normal
   box. Every update is a new version, old ones stay bootable.
 
+## Existing tooling
+
 Arch Linux has long relied heavily on [systemd](https://github.com/systemd/systemd)
 for the latest features (such as HSM `cryptenroll` with FIDO2 keys) and more...
 
@@ -51,6 +53,8 @@ There is already plenty of prior art:
 There are also many projects that do this at a lower level: `composefs` `ostree` `bootc`
 
 But if you are like me, you are probably wondering: **what does all that even mean?**
+
+## Preferences assumption
 
 First, the main thing is that this mostly forces you **into specific paths**.
 
