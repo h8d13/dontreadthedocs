@@ -144,6 +144,12 @@ main {
 	color: var(--fd-foreground);
 }
 
+/* more.js mid-fetch */
+.more:disabled {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
 h1.month {
 	font-size: 1.5rem;
 	font-weight: 600;
