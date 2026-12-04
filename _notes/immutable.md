@@ -54,7 +54,9 @@ There are also many projects that do this at a lower level: `composefs` `ostree`
 
 But if you are like me, you are probably wondering: **what does all that even mean?**
 
-## Preferences assumption
+## Assumptions
+
+### Preferences
 
 First, the main thing is that this mostly forces you **into specific paths**.
 
@@ -72,7 +74,7 @@ minimal enough that supporting another tool is just a matter of adapting code.
 This is the opposite of stacking code to handle every configuration, which becomes
 more error-prone and harder to read and maintain.
 
-## Host assumption
+### Host
 
 The other issue I see with this is that `mkosi` is expected on a "stable" box,
 to create iterations... But where does that leave the user-facing "glue"?
