@@ -5,10 +5,11 @@ layout: default
 <div class="listing">
 	{%- assign recent = site.notes | sort: "date" | reverse | slice: 0, 5 -%}
 	{% include cards.html notes=recent %}
-	{%- comment -%} hidden until more.js runs: without it the archive is the way {%- endcomment -%}
+	{%- comment -%} hidden until more.js runs: without it the archive is the way.
+	module (deferred anyway): own scope, search.js has a more and next too {%- endcomment -%}
 	{%- if site.notes.size > recent.size %}
 	<button class="more" type="button" hidden>Load more</button>
-	<script src="{{ '/assets/more.js' | relative_url }}" defer></script>
+	<script type="module" src="{{ '/assets/more.js' | relative_url }}"></script>
 	{%- endif %}
 	<nav class="months">
 		<h2>Archive</h2>
