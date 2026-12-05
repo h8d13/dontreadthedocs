@@ -410,10 +410,10 @@ sides are equal: engine self-play.
 
 ## Conclusion
 
-Don't change the rules, change the target.
-
 This would move Qi's asymmetric-repetition thesis from rule-space to weight-space:
 the rules stay untouched, what changes is the label a drawn game gets in training.
+
+And extra metrics, which cost nothing to already existing data.
 
 Today every draw is 0.5. The label should depend on who was defending and how many
 moves it took: the side that started behind and forced the draw early gets more
