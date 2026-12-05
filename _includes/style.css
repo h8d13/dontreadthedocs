@@ -139,6 +139,15 @@ main {
 	cursor: pointer;
 }
 
+/* index load more: the pill stretched into .search's bar.
+ * before :hover, same specificity: its background has to win */
+.listing > .more {
+	width: 100%;
+	padding: 0.5rem 1rem;
+	border-radius: 0.75rem;
+	background: var(--fd-card);
+}
+
 .more:hover {
 	background: var(--fd-accent);
 	color: var(--fd-foreground);
