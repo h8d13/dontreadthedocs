@@ -292,11 +292,12 @@ This is a different objective from Elo.
 Win > draw > loss holds whatever a draw is worth, so the draw value only changes
 risk appetite under uncertainty: contempt keyed to color.
 
-Under 1/½/0 scoring any other draw value loses Elo by construction. Fishtest
-measures something else.
+My target is best against best, and between equal engines under 1/½/0 scoring any
+other draw value loses Elo by construction. Fishtest measures something else.
 
-What I want is more decisive chess, that would in my opinion make for more
-"perfect" engines: White converted faster, black managed to convert more draws...
+What I want is engines that play their side: White converting faster, Black holding
+more draws. Whether that adds up to more decisive chess overall is an open question,
+and Elo is the price.
 
 ## Statistics
 
@@ -413,7 +414,8 @@ sides are equal: engine self-play.
 This would move Qi's asymmetric-repetition thesis from rule-space to weight-space:
 the rules stay untouched, what changes is the label a drawn game gets in training.
 
-And extra metrics, which cost nothing to already existing data.
+It also asks for one extra metric, the per-color split, which costs almost nothing to
+record from now on.
 
 Today every draw is 0.5. The label should depend on who was defending and how many
 moves it took: the side that started behind and forced the draw early gets more
@@ -423,10 +425,10 @@ develop well enough for Black to never gain tempo).
 
 Under 1/½/0 scoring this costs Elo. That is the trade.
 
-The AlphaZero paper says it itself: "The rules of chess and shogi are asymmetric, and
-in general symmetries cannot be assumed."[^az] And yet, to my knowledge, it was not
-trained on asymmetric reward: -1 for a loss, 0 for a draw, +1 for a win, whatever
-the color.[^tanh]
+The AlphaZero paper is careful about symmetry on the board: "The rules of chess and
+shogi are asymmetric, and in general symmetries cannot be assumed."[^az] To my
+knowledge the reward did not get the same care: -1 for a loss, 0 for a draw, +1 for
+a win, whatever the color.[^tanh]
 
 ### Experiment
 
