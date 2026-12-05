@@ -67,7 +67,7 @@ issue, not fixing it at root cause.
 
 ## Somebody did enjoy the work!
 
-<img width="802" height="440" alt="thatsme" src="{{ '/assets/thatsme.png' | relative_url }}" />
+<img width="802" height="440" alt="thatsme" src="{{ '/assets/media/thatsme.png' | relative_url }}" />
 
 Reported [here](https://gitlab.archlinux.org/archlinux/packaging/packages/avahi/-/work_items/5)
 

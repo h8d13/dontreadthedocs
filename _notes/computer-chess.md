@@ -37,7 +37,7 @@ The key realization came from watching it lose: GNU Chess, even patched, is a we
 by modern standards, but it had a "personality" (especially as White, since it had the
 first-move advantage and would end games in style).
 
-<img width="1422" height="878" alt="en_passant patch endgame" src="{{ '/assets/en-passant.png' | relative_url }}" />
+<img width="1422" height="878" alt="en_passant patch endgame" src="{{ '/assets/media/en-passant.png' | relative_url }}" />
 
 *Example of how the en_passant patch plays late games (~2.3k Elo)*
 
