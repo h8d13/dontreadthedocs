@@ -127,8 +127,6 @@ A per-color signal gets folded away at every layer before anyone can look at it:
   so the side with the edge is set by the opening, not by the color.
 
 A patch that gains as one color and loses as the other nets out in the pair score.
-A patch that only gains as Black is still counted, but nothing records that Black is
-where the gain came from.
 
 The sharper version came from [@vdbergh](https://github.com/vdbergh) in
 [my own discussion](https://github.com/official-stockfish/Stockfish/discussions/6736):
@@ -194,13 +192,8 @@ the next move.
 
 And this is all from the very first moves of the game.
 
-One objection: Black is +0.32 and then repeats, so is Black not "the side with the
-advantage that repeated"? No: the rule looks at the trajectory, not at the eval on
-the move of the repetition. Black started this game behind, like every game from the
-standard position, took the initiative by move 6 and had the draw locked by move 18.
-
-And +0.32 is not a win being thrown away: Stockfish's own model puts a 50% win
-chance at +1.00. Nothing was given up by repeating.
+Black is +0.32 when it repeats, but what counts is the trajectory: Black started
+behind, took the initiative by move 6 and had the draw by move 18.
 
 ## How Fishtest measures
 
@@ -234,9 +227,8 @@ Fishtest plays every opening twice with swapped colors, then scores the pair:[^s
 
 The pair result DD = 0.5 = neutral.
 
-A Black-only improvement is still counted: a pair that was loss + draw becomes
-draw + draw and moves from 0.25 to 0.5. What is lost is the attribution: the pair
-says New did better, not as which color.
+A Black-only improvement still counts (LD becomes DD, 0.25 → 0.5). What is lost is
+the attribution: the pair does not say as which color.
 
 LLR treats WD and DW symmetrically by color. A pair where New won
 as Black and drew as White is treated the same as winning as White and drawing as Black,
@@ -290,19 +282,15 @@ you're training the market's pricing function itself, teaching it
 
 ### The trade
 
-To be clear about what this is: a different objective, not hidden Elo.
+This is a different objective from Elo.
 
-Win > draw > loss holds whatever a draw is worth, so the draw value changes nothing
-when the outcome is certain. It only changes risk appetite under uncertainty: how much
-losing chance a side accepts to avoid a draw, or how much winning chance it gives up
-to secure one. That is contempt keyed to color.
+Win > draw > loss holds whatever a draw is worth, so the draw value only changes
+risk appetite under uncertainty: contempt keyed to color.
 
-Under 1/½/0 scoring, playing for expected score is optimal by construction, so any
-other draw value loses Elo. Fishtest is not missing a signal, it is measuring
-something else.
+Under 1/½/0 scoring any other draw value loses Elo by construction. Fishtest
+measures something else.
 
-What I want is more decisive chess: a White that takes risks to avoid the draw and a
-Black that has to earn it. Elo under standard scoring is the price.
+What I want is more decisive chess, and Elo is the price.
 
 ## Statistics
 
@@ -355,14 +343,12 @@ Now split it per Elo bucket (average of White's and Black's Elo):
 | 3600 | 63,298  | 7.9%  | 91.0% | 1.1%  | 53.4%       |
 
 The population-average white score is 54.6%; the 3600-Elo bucket sits at 53.4%,
-~1.2 pp below. That drop is arithmetic, not evidence: with 91% draws White's score
-cannot exceed 54.5%, and it has to slide toward 50% as draws approach 100%.
+~1.2 pp below. That has to happen: with 91% draws White's score cannot exceed 54.5%.
+It reads as "the start position is a draw and strong engines hold it" just as easily
+as "White is failing to convert".
 
-It reads just as easily as "the start position is a draw and strong engines hold it"
-as "White is failing to convert". This table cannot separate the two.
-
-What does keep rising is White's share of the decisive games: 53% at 1500, 60% at
-3000, 78% at 3500 and 88% at 3600.
+White's share of the decisive games does keep rising: 53% at 1500, 60% at 3000,
+88% at 3600.
 
 ### Engines (AlphaZero)
 
@@ -409,16 +395,12 @@ But what if his score was closer to:
 |-------|-------|-----|-------|------|--------|-----|-------|
 | Black | 5221  | 280 | 5.36% | 4699 | 90.00% | 242 | 4.64% |
 
-It's less impressive and sexy, sure, and it still has more wins than losses. But it
-scores 50.4%, against the 70.3% he actually makes as Black.
+It's less impressive and sexy, sure, but is technically still "winning": 50.4%,
+against the 70.3% he actually scores as Black.
 
-For Carlsen that line would be a collapse: most of his opponents are weaker, and
-against weaker opposition a draw as Black is a bad result. The 90% line is only a
-good one against an equal or stronger opponent.
-
-So what a draw is worth depends on opponent strength first, and on color second.
-Color is the part that is still there when the two sides are equal, which is the
-engine self-play case.
+Against weaker opposition a draw as Black is a bad result, so what a draw is worth
+depends on opponent strength first and color second. Color is what remains when both
+sides are equal: engine self-play.
 
 ## Conclusion
 
@@ -430,12 +412,10 @@ the rules stay untouched, what changes is the label a drawn game gets in trainin
 Today every draw is 0.5. The label should depend on who was defending and how many
 moves it took: the side that started behind and forced the draw early gets more
 than 0.5, the side that started with the advantage and let it end in a repetition
-gets less. Color only matters
-because White starts with the advantage (and should develop well enough for Black to
-never gain tempo).
+gets less. Color only matters because White starts with the advantage (and should
+develop well enough for Black to never gain tempo).
 
-This is a trade, not free Elo: under 1/½/0 scoring it measures worse. What it buys
-is a White that plays for the win and a draw that says who earned it.
+Under 1/½/0 scoring this costs Elo. That is the trade.
 
 The AlphaZero paper says it itself: "The rules of chess and shogi are asymmetric, and
 in general symmetries cannot be assumed."[^az] And yet, to my knowledge, it was not
