@@ -322,9 +322,9 @@ But what if his score was closer to:
 
 It's less impressive and sexy, sure, but is technically still "winning".
 
-## Example: Black tempo draw
+## Example
 
-[lichess.org/V4M3ygvW](https://lichess.org/V4M3ygvW/black)
+Black tempo draw: [lichess.org/V4M3ygvW](https://lichess.org/V4M3ygvW/black)
 
 This is an odd one: 6... Bg4 looks like a weird queen throw-away, but SF 19 at
 depth 40 has it as the best move (+0.32 for Black). The white king has already been
