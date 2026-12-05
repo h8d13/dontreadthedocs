@@ -80,10 +80,14 @@ This results from their training openings, SPRT test methodology and NN training
 
 Valuing a draw by color already exists for humans: Armageddon gives Black draw odds,
 and Ed Epp proposed scoring draws 0.4–0.6 so that White and Black have the same
-expected score.
+expected score. 
 
 Larry Kaufman is "all for this idea", while admitting "the benefit would be small,
 most games would have the same outcome".[^epp]
+
+We argue here that it should be 0, X, 1 where X is determined by total moves and
+starting advantage/disadvantage. What we will now refer to as "draw aversion" in
+White's point of view. 
 
 ### Developers already know
 
@@ -423,7 +427,7 @@ in general symmetries cannot be assumed."[^az] And yet, to my knowledge, it was 
 trained on asymmetric reward: -1 for a loss, 0 for a draw, +1 for a win, whatever
 the color.[^tanh]
 
-### Data
+### Experiment
 
 All games are available at [lichess.org/@/h8d13](https://lichess.org/@/h8d13), or:
 
