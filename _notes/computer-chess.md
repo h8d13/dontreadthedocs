@@ -22,10 +22,12 @@ What we have is closer to the "draw death" players feared: engines at 3600 Elo d
 91% of their games.
 
 Every one of those draws is scored 0.5 for both sides, as if the game were
-**symmetric**. White moves first, so it is not. My thesis: a draw should be worth more
-to the side that was defending and less to the other.
+**symmetric**. White moves first, so it is not. 
 
-That splits into three separate asks, cheapest first:
+My thesis: a draw should be worth more to the side that was defending 
+and less to the other.
+
+That splits into three separate asks:
 
 1. **Report:** show the per-color split in test results.
 2. **Search:** key the draw value to color (what my experiment does).
