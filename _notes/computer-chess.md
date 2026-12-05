@@ -85,9 +85,10 @@ expected score.
 Larry Kaufman is "all for this idea", while admitting "the benefit would be small,
 most games would have the same outcome".[^epp]
 
-We argue here that it should be 0, X, 1 where X is determined by total moves and
-starting advantage/disadvantage. What we will now refer to as "draw aversion" in
-White's point of view. 
+I argue the scoring should be 0, X, 1, where X is the defender's share of a draw and
+the attacker gets 1 − X. X rises above 0.5 the larger the deficit the defender started
+with and the fewer moves it needed to force the draw. From White's side this is
+_"draw aversion"_; from Black's, _"draw seeking"_.
 
 ### Developers already know
 
