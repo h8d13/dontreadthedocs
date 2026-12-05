@@ -1,7 +1,7 @@
 ---
 date: 2026-12-03
 title: Chess asymmetry
-description: Is computer chess solved?
+description: What is a draw worth, and to whom?
 tags: [games]
 ---
 
@@ -17,12 +17,19 @@ tags: [games]
 [Computer chess](https://en.wikipedia.org/wiki/Computer_chess) is something that has
 always piqued my interest.
 
-It is considered "solved" by many. But I believe this to be wrong: only positions
-with seven pieces or fewer are solved exactly.[^tb] What we have is closer to the
-"draw death" players feared: engines at 3600 Elo draw 91% of their games.
+It is not solved: only positions with seven pieces or fewer are solved exactly.[^tb]
+What we have is closer to the "draw death" players feared: engines at 3600 Elo draw
+91% of their games.
 
-The game is treated as **symmetric**, but because of White's first-move advantage,
-we can consider it to be the [opposite](https://www.chess.com/article/view/beat-the-symmetry).
+Every one of those draws is scored 0.5 for both sides, as if the game were
+**symmetric**. White moves first, so it is not. My thesis: a draw should be worth more
+to the side that was defending and less to the other.
+
+That splits into three separate asks, cheapest first:
+
+1. **Report:** show the per-color split in test results.
+2. **Search:** key the draw value to color (what my experiment does).
+3. **Training:** label drawn games by who was defending and how long it took.
 
 ## Preface
 
@@ -34,10 +41,6 @@ This work began not with Stockfish or draw theory, but with a joke patch to
 [@divVerent](https://github.com/divVerent)'s
 [`but_en_passant`](https://github.com/divVerent/gnuchess/tree/but_en_passant) branch
 patches it to (almost) always capture en passant, unless the king would get mated.[^ep]
-
-The patch also adds endgame mate-seeking behavior (mate with the opponent left on minimum
-material), drives pawns forward for promotion before delivering mate, and adjusts time
-control with Glaurung-like increment awareness.
 
 This engine is comedic in spirit (en passant is a running meme in chess culture), but the
 strategy it produces is surprisingly entertaining. It plays aggressively, promotes pawns
@@ -52,7 +55,7 @@ first-move advantage and would end games in style).
 *Example of how the en_passant patch plays late games (~2.3k Elo)*
 
 The natural next step was to apply the same to a modern engine: give it a "personality"
-somehow.
+somehow. Color is the simplest one: play White like White and Black like Black.
 
 ## Chess is asymmetrical
 
@@ -67,7 +70,7 @@ interesting concepts that can be taken:
 - Black is at a disadvantage, so the engine needs to accept the draw as
   a (more) positive outcome.
 
-- **Engines don't understand draws strategically.** Even 3000+ rated Stockfish dev
+- **Engines score every draw the same.** Even 3000+ rated Stockfish dev
   builds score a draw as 0.5 (exactly half a win, half a loss), and none of them
   adapt their play based on color. The closest thing was `contempt`, which favored the
   engine's own side, not a color; it stopped working with NNUE and was removed in 2021.
@@ -163,6 +166,10 @@ The closest anyone got, in
 It already says "on defense"; my addition is that Black starts every game on defense,
 so if Black manages to force a draw early, it should be "rewarded" even more.
 
+The quote is an observation about strong engines, not proof that rewarding short draws
+produces them: reward early repetition carelessly and you may just get engines that
+bail out.
+
 ### Where the label comes from
 
 I asked how this would work in practice in
@@ -171,6 +178,11 @@ from [@jbienvenue](https://github.com/jbienvenue) there: nets are trained "to ta
 a mix of the outcome of the game and the score", so the outcome label is where a draw
 gets its value; and "datagen games are adjudicated", so few of them run to a natural
 draw.
+
+There is a catch: the eval is a function of the position. It cannot see who started
+behind or how many moves the draw took, so a label that depends on the history
+averages out over similar positions unless the net gets new inputs (color, at least).
+That part is open.
 
 ### Example
 
@@ -183,7 +195,7 @@ displaced, which means no castling.
 Black gets the queen back, takes a pawn in the process and forces a draw a few
 moves later.
 
-Sacrifice material (with threat) → force White's response → gain initiative on
+Offer material (with threat) → force White's response → gain initiative on
 the next move.
 
 ```text
@@ -197,8 +209,10 @@ the next move.
 
 And this is all from the very first moves of the game.
 
-Black is +0.32 when it repeats, but what counts is the trajectory: Black started
-behind, took the initiative by move 6 and had the draw by move 18.
+Black is +0.32 when it repeats, so by the eval it is the better side taking the draw,
+and a stricter rule would ask it to play on. I count it for Black anyway: the label
+goes by who started behind, and Black took the initiative by move 6 and had the draw
+by move 18.
 
 ## How Fishtest measures
 
@@ -275,15 +289,11 @@ Black's strategy is to force the game toward this equilibrium.
 
 White's strategy is to prevent it.
 
-Today there is no spread: both sides run the same eval, seen from the side to move.
-It only opens once the two sides value a draw differently.
+Today both sides pay the same price for a draw: 0.5. X moves that price, and both
+sides agree on the split (X and 1 − X), so there is no spread between them.
 
-The delta between their evaluations is the bid-ask spread,
-and training on that spread rather than on either side's absolute
-valuation is what makes the NNUE retraining approach different
-from standard self-play: you're not training a buyer or a seller,
-you're training the market's pricing function itself, teaching it
-**where** the current valuation is wrong.
+The closer analogy is komi in Go: points handed to the second player to make up for
+not moving first, tuned over the years. Epp's 0.4–0.6 is the same idea.
 
 ### The trade
 
@@ -318,9 +328,10 @@ It shows inside drawn games too: over 73,444 elite games, White is still ahead b
 [CCRL](https://computerchess.org.uk/ccrl/4040/) means "Computer Chess Rating Lists";[^ccrl]
 it also uses symmetric scoring.
 
-Across 2.3M games played by 4,497 programs, the white-wins rate is ~45% higher
-than the black-wins rate (29.7% vs 20.4%) across nearly 20 years of engine-vs-engine
-play (any generic book, 12 moves/side depth max).
+Across the 2.3M games by 4,497 programs in the snapshot I split (the list has grown
+since[^ccrl]), the white-wins rate is ~45% higher than the black-wins rate (29.7% vs
+20.4%) across nearly 20 years of engine-vs-engine play (any generic book, 12
+moves/side depth max).
 
 Now split it per Elo bucket (average of White's and Black's Elo):
 
@@ -353,6 +364,10 @@ The population-average white score is 54.6%; the 3600-Elo bucket sits at 53.4%,
 ~1.2 pp below. That has to happen: with 91% draws White's score cannot exceed 54.5%.
 It reads as "the start position is a draw and strong engines hold it" just as easily
 as "White is failing to convert".
+
+If the first reading is right, a Black draw is par, not an achievement. Asymmetric
+scoring is then a convention, like draw odds or komi: a choice about what to reward,
+not something engines get wrong.
 
 White's share of the decisive games does keep rising: 53% at 1500, 60% at 3000,
 88% at 3600.
@@ -406,8 +421,8 @@ It's less impressive and sexy, sure, but is technically still "winning": 50.4%,
 against the 70.3% he actually scores as Black.
 
 Against weaker opposition a draw as Black is a bad result, so what a draw is worth
-depends on opponent strength first and color second. Color is what remains when both
-sides are equal: engine self-play.
+depends on opponent strength first and color second. That is why the target is best
+against best: when both sides are equal, color is what remains.
 
 ## Conclusion
 
@@ -424,9 +439,9 @@ gets less. Color only matters because White starts with the advantage (and shoul
 develop well enough for Black to never gain tempo).
 
 The AlphaZero paper is careful about symmetry on the board: "The rules of chess and
-shogi are asymmetric, and in general symmetries cannot be assumed."[^az] To my
-knowledge the reward did not get the same care: -1 for a loss, 0 for a draw, +1 for
-a win, whatever the color.[^tanh]
+shogi are asymmetric, and in general symmetries cannot be assumed."[^az] The reward
+did not get the same care: -1 for a loss, 0 for a draw, +1 for a win, whatever the
+color.
 
 ### Experiment
 
@@ -440,31 +455,26 @@ Engine: patched Stockfish with `BlackDrawValue`, `BlackLMRBias`, `BlackRepPenalt
 
 The engine played in about 48h only as black:
 
+Only 3 losses, all to 2975+ opponents (first to beat us RaspFish then Fischer_Bot both 3k+)
+
 177 games: 19W / 155D / 3L
 
     Rating: 2204 → 2850 (+646)
     Win rate: 10.7%
     Draw rate: 87.6%
     Loss rate: 1.7%
-    Only 3 losses, all to 2975+ opponents (first to beat us RaspFish then Fischer_Bot both 3k+)
 
-As an experiment. This didn't include re-training.
+As an experiment, didn't include a baseline as most instances are Stockfish that play both
+sides, so they are the control. 
+
+This didn't include re-training on arguments either. More of a fun thing to do (and boring).
+Also it never accepts draw-offers, funnier to waste compute and prove the length point.
 
 ## References
 
 ### General
 
 - [AlphaZero](https://en.wikipedia.org/wiki/AlphaZero), Wikipedia.
-
-### Academic
-
-- Gehrke, M.A. (2021). *Assessing Popular Chess Variants Using Deep Reinforcement
-  Learning.* Master thesis, TU Darmstadt.
-  [PDF](https://ml-research.github.io/papers/gehrke2021assessing.pdf)
-- McGrath, T., Kapishnikov, A., Tomašev, N., Pearce, A., Wattenberg, M., Hassabis, D.,
-  Kim, B., Paquet, U. & Kramnik, V. (2022). *Acquisition of chess knowledge in
-  AlphaZero.* PNAS 119(47): e2206625119.
-  [doi:10.1073/pnas.2206625119](https://doi.org/10.1073/pnas.2206625119)
 
 [^tb]: [Endgame tablebase](https://en.wikipedia.org/wiki/Endgame_tablebase), Wikipedia:
     seven pieces complete since 2018, eight still in progress.
@@ -505,7 +515,8 @@ As an experiment. This didn't include re-training.
 [^az]: Silver, D., Hubert, T., Schrittwieser, J. et al. (2017). *Mastering Chess and
     Shogi by Self-Play with a General Reinforcement Learning Algorithm.*
     [arXiv:1712.01815](https://arxiv.org/abs/1712.01815). Match numbers from
-    Table 2. The "asymmetric" sentence is about board symmetries, not colors.
+    Table 2. The "asymmetric" sentence is about board symmetries, not colors. The
+    game outcome z is "−1 for a loss, 0 for a draw, and +1 for a win".
 
 [^brams]: Reported in Brams, S.J. & Ismail, M.S. (2021). *Fairer Chess: A Reversal of
     Two Opening Moves in Chess Creates Balance Between White and Black.*
@@ -513,8 +524,5 @@ As an experiment. This didn't include re-training.
 
 [^c960]: Barthelemy, M. (2025). *Not all Chess960 positions are equally complex.*
     [arXiv:2512.14319](https://arxiv.org/abs/2512.14319). Stockfish 17.1, depth 30.
-
-[^tanh]: The value head ends in a tanh, see Klein, D. (2022).
-    *Neural Networks for Chess.* [arXiv:2209.01506](https://arxiv.org/abs/2209.01506)
 
 ---
