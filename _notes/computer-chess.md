@@ -81,7 +81,7 @@ expected score.
 Larry Kaufman is "all for this idea", while admitting "the benefit would be small,
 most games would have the same outcome".[^epp]
 
-### What the developers already know
+### Developers already know
 
 High draw rates (86%+ at Fishtest LTC in 2020) were reported as hurting the search for
 Elo gainers (see
@@ -101,8 +101,9 @@ And from [@nickolasreynolds](https://github.com/nickolasreynolds):
 > "When both engines draw an opening, the better engine draws in fewer moves
 > (on defense.)"
 
-The second one is especially interesting. Color is my addition to this thread:
-if Black manages to force a draw early, it should be "rewarded" even more.
+The second one is especially interesting. It already says "on defense"; my addition
+is that Black starts every game on defense, so if Black manages to force a draw early,
+it should be "rewarded" even more.
 
 ### "The eval already sees it"
 
@@ -346,7 +347,9 @@ the next move.
 
 And this is all from the very first moves of the game.
 
-## Conclusion: don't change the rules, change the target
+## Conclusion
+
+Don't change the rules, change the target.
 
 This would move Qi's asymmetric-repetition thesis from rule-space to weight-space:
 the rules stay untouched, but the engine's valuation would learn that the first-move
