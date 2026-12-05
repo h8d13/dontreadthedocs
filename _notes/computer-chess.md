@@ -22,7 +22,9 @@ It is considered "solved" by many. But I believe this to be wrong.
 The game is treated as **symmetric**, but because of White's first-move advantage,
 we can consider it to be the [opposite](https://www.chess.com/article/view/beat-the-symmetry).
 
-## Preface: how we got here
+## Preface
+
+How did we get here?
 
 This work began not with Stockfish or draw theory, but with a joke patch to
 [GNU Chess](https://www.gnu.org/software/chess/).
@@ -61,7 +63,7 @@ interesting concepts that can be taken:
   Repetition as loss for White.* [arXiv:2604.03683](https://arxiv.org/abs/2604.03683))
 
 - Black is at a disadvantage, so the engine needs to accept the draw as
-  a (more) positive outcome, especially if it managed to force this draw early.
+  a (more) positive outcome.
 
 - **Engines don't understand draws strategically.** Even 3000+ rated Stockfish dev
   builds score a draw as 0.5 (exactly half a win, half a loss), and none of them
@@ -95,15 +97,6 @@ The closest they got (in my opinion), from
 
 > "high draw rate is not only associated with strong play, it's also associated with
 > safe play"
-
-And from [@nickolasreynolds](https://github.com/nickolasreynolds):
-
-> "When both engines draw an opening, the better engine draws in fewer moves
-> (on defense.)"
-
-The second one is especially interesting. It already says "on defense"; my addition
-is that Black starts every game on defense, so if Black manages to force a draw early,
-it should be "rewarded" even more.
 
 ### "The eval already sees it"
 
@@ -140,10 +133,56 @@ The sharper version came from [@vdbergh](https://github.com/vdbergh) in
 He is right that "every Black draw gets a bonus" double-counts when Black is the one
 ahead. Color is only my proxy for the side that carried the deficit.
 
+So how about BlackFish and WhiteFish, let's call it: [Tui and La](https://hero.fandom.com/wiki/Tui_%26_La).
+
+## Trajectory
+
 What the eval does not carry is the trajectory: a 30-move forced repetition by the
 defender and a 150-move shuffle are both labelled 0.5.
 
-So how about BlackFish and WhiteFish, let's call it: [Tui and La](https://hero.fandom.com/wiki/Tui_%26_La).
+The closest anyone got, in
+[Stockfish#2953](https://github.com/official-stockfish/Stockfish/issues/2953), from
+[@nickolasreynolds](https://github.com/nickolasreynolds):
+
+> "When both engines draw an opening, the better engine draws in fewer moves
+> (on defense.)"
+
+It already says "on defense"; my addition is that Black starts every game on defense,
+so if Black manages to force a draw early, it should be "rewarded" even more.
+
+### Where the label comes from
+
+I asked how this would work in practice in
+[Reckless#987](https://github.com/codedeliveryservice/Reckless/issues/987). Two things
+from [@jbienvenue](https://github.com/jbienvenue) there: nets are trained "to target
+a mix of the outcome of the game and the score", so the outcome label is where a draw
+gets its value; and "datagen games are adjudicated", so few of them run to a natural
+draw.
+
+### Example
+
+Black tempo draw: [lichess.org/V4M3ygvW](https://lichess.org/V4M3ygvW/black)
+
+This is an odd one: 6... Bg4 looks like a weird queen throw-away, but SF 19 at
+depth 40 has it as the best move (+0.32 for Black). The white king has already been
+displaced, which means no castling.
+
+Black gets the queen back, takes a pawn in the process and forces a draw a few
+moves later (again, a draw is good from this perspective).
+
+Sacrifice material (with threat) → force White's response → gain initiative on
+the next move.
+
+```text
+4... Qh4+   → 5. Kf1 (Ke2, Kd2 and g3 are legal, but worse): no more castling
+6... Bg4    → queen left hanging: 7. Nxh4 Bxd1 trades queens
+8... Bxc2   → White did not recapture on d1, so the bishop walks out with a pawn
+14... Nc2   → White MUST move the attacked rook: 15. Rc1
+15... Nd4   → 16. Re1 Nc2: repeat or concede something
+18... Nc2   → third repetition, draw
+```
+
+And this is all from the very first moves of the game.
 
 ## How Fishtest measures
 
@@ -322,31 +361,6 @@ But what if his score was closer to:
 
 It's less impressive and sexy, sure, but is technically still "winning".
 
-## Example
-
-Black tempo draw: [lichess.org/V4M3ygvW](https://lichess.org/V4M3ygvW/black)
-
-This is an odd one: 6... Bg4 looks like a weird queen throw-away, but SF 19 at
-depth 40 has it as the best move (+0.32 for Black). The white king has already been
-displaced, which means no castling.
-
-Black gets the queen back, takes a pawn in the process and forces a draw a few
-moves later (again, a draw is good from this perspective).
-
-Sacrifice material (with threat) → force White's response → gain initiative on
-the next move.
-
-```text
-4... Qh4+   → 5. Kf1 (Ke2, Kd2 and g3 are legal, but worse): no more castling
-6... Bg4    → queen left hanging: 7. Nxh4 Bxd1 trades queens
-8... Bxc2   → White did not recapture on d1, so the bishop walks out with a pawn
-14... Nc2   → White MUST move the attacked rook: 15. Rc1
-15... Nd4   → 16. Re1 Nc2: repeat or concede something
-18... Nc2   → third repetition, draw
-```
-
-And this is all from the very first moves of the game.
-
 ## Conclusion
 
 Don't change the rules, change the target.
@@ -363,13 +377,6 @@ The AlphaZero paper says it itself: "The rules of chess and shogi are asymmetric
 in general symmetries cannot be assumed."[^az] And yet, to my knowledge, it was not
 trained on asymmetric reward: -1 for a loss, 0 for a draw, +1 for a win, whatever
 the color.[^tanh]
-
-I asked how this would work in practice in
-[Reckless#987](https://github.com/codedeliveryservice/Reckless/issues/987). Two things
-from [@jbienvenue](https://github.com/jbienvenue) there: nets are trained "to target
-a mix of the outcome of the game and the score", so the outcome label is where a draw
-gets its value; and "datagen games are adjudicated", so few of them run to a natural
-draw.
 
 ### Data
 
