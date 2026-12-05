@@ -79,7 +79,8 @@ interesting concepts that can be taken:
   [removed](https://github.com/official-stockfish/Stockfish/commit/aa49a249a7)
   on 2026-11-22. The LTC test that removed it: 146,635 draws in 302,070 games (48.5%).
 
-This results from their training openings, SPRT test methodology and NN training.
+Engines play both colors the same because of how they are built: the training
+openings, the SPRT test methodology and the NN training.
 
 Valuing a draw by color already exists for humans: Armageddon gives Black draw odds,
 and Ed Epp proposed scoring draws 0.4–0.6 so that White and Black have the same
@@ -163,8 +164,8 @@ The closest anyone got, in
 > "When both engines draw an opening, the better engine draws in fewer moves
 > (on defense.)"
 
-It already says "on defense"; my addition is that Black starts every game on defense,
-so if Black manages to force a draw early, it should be "rewarded" even more.
+It already says "on defense", and from the start position that side is Black. For
+White the count runs the other way: the longer it keeps the draw away, the better.
 
 The quote is an observation about strong engines, not proof that rewarding short draws
 produces them: reward early repetition carelessly and you may just get engines that
@@ -397,7 +398,7 @@ with 959 of the 960 favoring White.[^c960]
 
 Perception of a scorecard: let's take Magnus Carlsen's Lichess history
 under the username [`DrNykterstein`](https://lichess.org/@/DrNykterstein) (who
-famously said he wants to create chaos even as Black), split by color:
+known for creating chaos even as Black), split by color:
 
 | Color | Games | W    | W%     | D   | D%    | L    | L%     |
 |-------|-------|------|--------|-----|-------|------|--------|
@@ -455,8 +456,6 @@ Engine: patched Stockfish with `BlackDrawValue`, `BlackLMRBias`, `BlackRepPenalt
 
 The engine played in about 48h only as black:
 
-Only 3 losses, all to 2975+ opponents (first to beat us RaspFish then Fischer_Bot both 3k+)
-
 177 games: 19W / 155D / 3L
 
     Rating: 2204 → 2850 (+646)
@@ -464,17 +463,18 @@ Only 3 losses, all to 2975+ opponents (first to beat us RaspFish then Fischer_Bo
     Draw rate: 87.6%
     Loss rate: 1.7%
 
+Only 3 losses, all to 2975+ opponents (first to beat us RaspFish then Fischer_Bot,
+both 3k+).
+
 As an experiment, didn't include a baseline as most instances are Stockfish that play both
 sides, so they are the control. 
 
-This didn't include re-training on arguments either. More of a fun thing to do (and boring).
-Also it never accepts draw-offers, funnier to waste compute and prove the length point.
+This didn't include re-training the net either, only the three options above. More of
+a fun thing to do (and a boring one to watch). Also it never accepts draw offers: every
+draw has to be forced on the board, so the move counts mean something (and it is
+funnier to waste compute).
 
 ## References
-
-### General
-
-- [AlphaZero](https://en.wikipedia.org/wiki/AlphaZero), Wikipedia.
 
 [^tb]: [Endgame tablebase](https://en.wikipedia.org/wiki/Endgame_tablebase), Wikipedia:
     seven pieces complete since 2018, eight still in progress.
