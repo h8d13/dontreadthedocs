@@ -90,9 +90,9 @@ most games would have the same outcome".[^epp]
 High draw rates (86%+ at Fishtest LTC in 2020) were reported as hurting the search for
 Elo gainers (see
 [official-stockfish/Stockfish#2953](https://github.com/official-stockfish/Stockfish/issues/2953));
-the maintainers answered that draws make SPRT tests pass faster. But the deeper issue
-remains: the test itself cannot distinguish between
-"winning more" and "losing less."
+the maintainers answered that draws make SPRT tests pass faster. The test also cannot
+distinguish between "winning more" and "losing less": under 1/½/0 they are the same
+Elo.
 
 The closest they got (in my opinion), from
 [@Alayan-stk-2](https://github.com/Alayan-stk-2):
@@ -114,7 +114,7 @@ pins contempt to one color, but it is meant for analysis. The objection, from
 
 Fair: the eval sees the advantage. But my point is about the test, not the eval.
 
-A per-color signal gets cancelled out at every layer before anyone can look at it:
+A per-color signal gets folded away at every layer before anyone can look at it:
 
 - **Net:** NNUE input is from the side to move's point of view, "agnostic of the actual
   color".[^nnue] The net does not know which color it is playing.
@@ -127,6 +127,8 @@ A per-color signal gets cancelled out at every layer before anyone can look at i
   so the side with the edge is set by the opening, not by the color.
 
 A patch that gains as one color and loses as the other nets out in the pair score.
+A patch that only gains as Black is still counted, but nothing records that Black is
+where the gain came from.
 
 The sharper version came from [@vdbergh](https://github.com/vdbergh) in
 [my own discussion](https://github.com/official-stockfish/Stockfish/discussions/6736):
@@ -176,7 +178,7 @@ depth 40 has it as the best move (+0.32 for Black). The white king has already b
 displaced, which means no castling.
 
 Black gets the queen back, takes a pawn in the process and forces a draw a few
-moves later (again, a draw is good from this perspective).
+moves later.
 
 Sacrifice material (with threat) → force White's response → gain initiative on
 the next move.
@@ -191,6 +193,14 @@ the next move.
 ```
 
 And this is all from the very first moves of the game.
+
+One objection: Black is +0.32 and then repeats, so is Black not "the side with the
+advantage that repeated"? No: the rule looks at the trajectory, not at the eval on
+the move of the repetition. Black started this game behind, like every game from the
+standard position, took the initiative by move 6 and had the draw locked by move 18.
+
+And +0.32 is not a win being thrown away: Stockfish's own model puts a 50% win
+chance at +1.00. Nothing was given up by repeating.
 
 ## How Fishtest measures
 
@@ -224,16 +234,17 @@ Fishtest plays every opening twice with swapped colors, then scores the pair:[^s
 
 The pair result DD = 0.5 = neutral.
 
-The pentanomial framework zeroes out Black-only improvements by pairing them with
-an unmodified White game.
+A Black-only improvement is still counted: a pair that was loss + draw becomes
+draw + draw and moves from 0.25 to 0.5. What is lost is the attribution: the pair
+says New did better, not as which color.
 
-The problem: LLR treats WD and DW symmetrically by color. A pair where New won
+LLR treats WD and DW symmetrically by color. A pair where New won
 as Black and drew as White is treated the same as winning as White and drawing as Black,
 but those have different meanings under the draw asymmetry theory.
 
 The pair system exists to eliminate color noise by averaging it out, for "a substantial
-saving of testing resources".[^fmath]
-**I argue the color noise IS the signal.**
+saving of testing resources".[^fmath] For Elo that is the right call.
+**For a different objective, the color noise IS the signal.**
 
 The fix is not patching any scoring system.
 [`fastchess`](https://github.com/Disservin/fastchess), the tool Fishtest workers
@@ -276,6 +287,22 @@ valuation is what makes the NNUE retraining approach different
 from standard self-play: you're not training a buyer or a seller,
 you're training the market's pricing function itself, teaching it
 **where** the current valuation is wrong.
+
+### The trade
+
+To be clear about what this is: a different objective, not hidden Elo.
+
+Win > draw > loss holds whatever a draw is worth, so the draw value changes nothing
+when the outcome is certain. It only changes risk appetite under uncertainty: how much
+losing chance a side accepts to avoid a draw, or how much winning chance it gives up
+to secure one. That is contempt keyed to color.
+
+Under 1/½/0 scoring, playing for expected score is optimal by construction, so any
+other draw value loses Elo. Fishtest is not missing a signal, it is measuring
+something else.
+
+What I want is more decisive chess: a White that takes risks to avoid the draw and a
+Black that has to earn it. Elo under standard scoring is the price.
 
 ## Statistics
 
@@ -328,8 +355,14 @@ Now split it per Elo bucket (average of White's and Black's Elo):
 | 3600 | 63,298  | 7.9%  | 91.0% | 1.1%  | 53.4%       |
 
 The population-average white score is 54.6%; the 3600-Elo bucket sits at 53.4%,
-~1.2 pp below. That gap is consistent with the signature: top engines **absorb
-white-side pressure into draws, instead of converting it to wins.**
+~1.2 pp below. That drop is arithmetic, not evidence: with 91% draws White's score
+cannot exceed 54.5%, and it has to slide toward 50% as draws approach 100%.
+
+It reads just as easily as "the start position is a draw and strong engines hold it"
+as "White is failing to convert". This table cannot separate the two.
+
+What does keep rising is White's share of the decisive games: 53% at 1500, 60% at
+3000, 78% at 3500 and 88% at 3600.
 
 ### Engines (AlphaZero)
 
@@ -376,7 +409,16 @@ But what if his score was closer to:
 |-------|-------|-----|-------|------|--------|-----|-------|
 | Black | 5221  | 280 | 5.36% | 4699 | 90.00% | 242 | 4.64% |
 
-It's less impressive and sexy, sure, but is technically still "winning".
+It's less impressive and sexy, sure, and it still has more wins than losses. But it
+scores 50.4%, against the 70.3% he actually makes as Black.
+
+For Carlsen that line would be a collapse: most of his opponents are weaker, and
+against weaker opposition a draw as Black is a bad result. The 90% line is only a
+good one against an equal or stronger opponent.
+
+So what a draw is worth depends on opponent strength first, and on color second.
+Color is the part that is still there when the two sides are equal, which is the
+engine self-play case.
 
 ## Conclusion
 
@@ -386,10 +428,14 @@ This would move Qi's asymmetric-repetition thesis from rule-space to weight-spac
 the rules stay untouched, what changes is the label a drawn game gets in training.
 
 Today every draw is 0.5. The label should depend on who was defending and how many
-moves it took: the side that held a worse position and forced the draw early gets more
-than 0.5, the side that had the advantage and repeated gets less. Color only matters
+moves it took: the side that started behind and forced the draw early gets more
+than 0.5, the side that started with the advantage and let it end in a repetition
+gets less. Color only matters
 because White starts with the advantage (and should develop well enough for Black to
 never gain tempo).
+
+This is a trade, not free Elo: under 1/½/0 scoring it measures worse. What it buys
+is a White that plays for the win and a draw that says who earned it.
 
 The AlphaZero paper says it itself: "The rules of chess and shogi are asymmetric, and
 in general symmetries cannot be assumed."[^az] And yet, to my knowledge, it was not
@@ -405,6 +451,18 @@ curl -s "https://lichess.org/api/games/user/h8d13"
 ```
 
 Engine: patched Stockfish with `BlackDrawValue`, `BlackLMRBias`, `BlackRepPenalty`
+
+The engine played in about 48h only as black:
+
+177 games: 19W / 155D / 3L
+
+    Rating: 2204 → 2850 (+646)
+    Win rate: 10.7%
+    Draw rate: 87.6%
+    Loss rate: 1.7%
+    Only 3 losses, all to 2975+ opponents (first to beat us RaspFish then Fischer_Bot both 3k+)
+
+As an experiment. This didn't include re-training.
 
 ## References
 
