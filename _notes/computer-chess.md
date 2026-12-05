@@ -17,7 +17,9 @@ tags: [games]
 [Computer chess](https://en.wikipedia.org/wiki/Computer_chess) is something that has
 always piqued my interest.
 
-It is considered "solved" by many. But I believe this to be wrong.
+It is considered "solved" by many. But I believe this to be wrong: only positions
+with seven pieces or fewer are solved exactly.[^tb] What we have is closer to the
+"draw death" players feared: engines at 3600 Elo draw 91% of their games.
 
 The game is treated as **symmetric**, but because of White's first-move advantage,
 we can consider it to be the [opposite](https://www.chess.com/article/view/beat-the-symmetry).
@@ -102,7 +104,9 @@ The closest they got (in my opinion), from
 
 Per-color contempt was tried in 2018
 ([#1377](https://github.com/official-stockfish/Stockfish/pull/1377), "Separate contempt
-for white and black") and closed unmerged. The objection, from
+for white and black") and closed unmerged. Komodo has a
+["Contempt for White"](https://help.chessbase.com/Komodo/15/Eng/000038.htm) option that
+pins contempt to one color, but it is meant for analysis. The objection, from
 [@atumanian](https://github.com/atumanian):
 
 > "The evaluation function already predicts white's starting advantage, so it's
@@ -132,6 +136,10 @@ The sharper version came from [@vdbergh](https://github.com/vdbergh) in
 
 He is right that "every Black draw gets a bonus" double-counts when Black is the one
 ahead. Color is only my proxy for the side that carried the deficit.
+
+Stockfish does turn its eval into win/draw/loss odds, but that model has two inputs,
+the eval and the material left on the board, and is the same for both sides.[^wdl]
+It says how likely a draw is, not how it was reached.
 
 So how about BlackFish and WhiteFish, let's call it: [Tui and La](https://hero.fandom.com/wiki/Tui_%26_La).
 
@@ -223,7 +231,8 @@ The problem: LLR treats WD and DW symmetrically by color. A pair where New won
 as Black and drew as White is treated the same as winning as White and drawing as Black,
 but those have different meanings under the draw asymmetry theory.
 
-The pair system exists to eliminate color noise by averaging it out.
+The pair system exists to eliminate color noise by averaging it out, for "a substantial
+saving of testing resources".[^fmath]
 **I argue the color noise IS the signal.**
 
 The fix is not patching any scoring system.
@@ -234,6 +243,11 @@ isolate asymmetric changes.
 There are similar options in other tools like `cutechess-cli`.
 
 Meaning a patch made by a contributor might actually hold a per-color signal.
+
+I'm not asking to change SPRT decisions, just to report the per-color split next to
+the pair vector. A Fishtest
+[run](https://tests.stockfishchess.org/api/get_run/640cf2c12644b62c3394d821) stores
+wins, losses, draws and the five pair counts, nothing by color.
 
 ## Analogy
 
@@ -252,6 +266,9 @@ when the market is rigged against you.
 Black's strategy is to force the game toward this equilibrium.
 
 White's strategy is to prevent it.
+
+Today there is no spread: both sides run the same eval, seen from the side to move.
+It only opens once the two sides value a draw differently.
 
 The delta between their evaluations is the bid-ask spread,
 and training on that spread rather than on either side's absolute
@@ -405,6 +422,9 @@ Engine: patched Stockfish with `BlackDrawValue`, `BlackLMRBias`, `BlackRepPenalt
   AlphaZero.* PNAS 119(47): e2206625119.
   [doi:10.1073/pnas.2206625119](https://doi.org/10.1073/pnas.2206625119)
 
+[^tb]: [Endgame tablebase](https://en.wikipedia.org/wiki/Endgame_tablebase), Wikipedia:
+    seven pieces complete since 2018, eight still in progress.
+
 [^ep]: Not a hard rule: an en passant capture is scored like winning a rook, so only
     something bigger (a mate) beats it.
 
@@ -417,9 +437,16 @@ Engine: patched Stockfish with `BlackDrawValue`, `BlackLMRBias`, `BlackRepPenalt
 [^uho]: [official-stockfish/books#39](https://github.com/official-stockfish/books/pull/39),
     `UHO_Lichess_4852_v1`: "4852" is a model draw rate between 48% and 52%.
 
+[^wdl]: `win_rate_model` in
+    [`uci.cpp`](https://github.com/official-stockfish/Stockfish/blob/master/src/uci.cpp),
+    fitted in [WDL_model](https://github.com/official-stockfish/WDL_model).
+
 [^sfpr]: Example PR:
     [official-stockfish/Stockfish#6706](https://github.com/official-stockfish/Stockfish/pull/6706),
     `Ptnml(0-2): 93, 4110, 10498, 4394, 105` (LL to WW).
+
+[^fmath]: [Fishtest Mathematics](https://github.com/official-stockfish/fishtest/wiki/Fishtest-Mathematics),
+    pentanomial model.
 
 [^fma]: [First-move advantage in chess](https://en.wikipedia.org/wiki/First-move_advantage_in_chess),
     Wikipedia: recent sources put White's score at approximately 54 to 56 percent.
