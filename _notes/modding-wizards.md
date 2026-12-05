@@ -2,7 +2,7 @@
 date: 2026-11-25
 title: Modding Wizards
 description: How unpaid wizards are spat on.
-tags: [modding]
+tags: [games]
 ---
 
 ## Abstract
