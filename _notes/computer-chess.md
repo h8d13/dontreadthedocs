@@ -366,12 +366,13 @@ It's less impressive and sexy, sure, but is technically still "winning".
 Don't change the rules, change the target.
 
 This would move Qi's asymmetric-repetition thesis from rule-space to weight-space:
-the rules stay untouched, but the engine's valuation would learn that the first-move
-advantage carries a price, and that how quickly Black forces a draw is itself
-a quality signal, or how long White managed to keep the advantage...
+the rules stay untouched, what changes is the label a drawn game gets in training.
 
-The target is time (move count), and the side is the signal of what each outcome
-means in reality.
+Today every draw is 0.5. The label should depend on who was defending and how many
+moves it took: the side that held a worse position and forced the draw early gets more
+than 0.5, the side that had the advantage and repeated gets less. Color only matters
+because White starts with the advantage (and should develop well enough for Black to
+never gain tempo).
 
 The AlphaZero paper says it itself: "The rules of chess and shogi are asymmetric, and
 in general symmetries cannot be assumed."[^az] And yet, to my knowledge, it was not
