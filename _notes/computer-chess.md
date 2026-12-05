@@ -1,6 +1,6 @@
 ---
 date: 2026-12-03
-title: Computer chess asymmetry
+title: Chess asymmetry
 description: Is computer chess solved?
 tags: [games]
 ---
