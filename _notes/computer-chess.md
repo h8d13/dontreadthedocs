@@ -7,14 +7,20 @@ tags: [games]
 
 ## Abstract
 
-> [Computer chess](https://en.wikipedia.org/wiki/Computer_chess)
+> As the standard of play rises, all the way up to top engine level, the number of
+> decisive games approaches zero, and the proportion of White wins among those decisive
+> games approaches 100%.
+>
+> [First-move advantage in chess](https://en.wikipedia.org/wiki/First-move_advantage_in_chess),
+> Wikipedia
 
-Computer chess is something that has always piqued my interest.
+[Computer chess](https://en.wikipedia.org/wiki/Computer_chess) is something that has
+always piqued my interest.
 
 It is considered "solved" by many. But I believe this to be wrong.
 
-The game is considered **symmetric**, but because of White's first-move advantage,
-can consider it to be the [opposite](https://www.chess.com/article/view/beat-the-symmetry).
+The game is treated as **symmetric**, but because of White's first-move advantage,
+we can consider it to be the [opposite](https://www.chess.com/article/view/beat-the-symmetry).
 
 ## Preface: how we got here
 
