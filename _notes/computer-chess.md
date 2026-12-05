@@ -204,7 +204,7 @@ The questions worth separating:
 As Black, openings matter even more (building a middlegame that CAN draw).
 I believe with asymmetry you can have "adaptive best books" for each color.
 
-### Paired games (pentanomial)
+### Paired games
 
 Fishtest plays every opening twice with swapped colors, then scores the pair:[^sfpr]
 
@@ -235,7 +235,7 @@ There are similar options in other tools like `cutechess-cli`.
 
 Meaning a patch made by a contributor might actually hold a per-color signal.
 
-## Analogy: price equilibrium
+## Analogy
 
 A useful way I tend to think about it is **price equilibrium.**
 
