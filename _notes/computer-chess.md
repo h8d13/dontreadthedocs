@@ -290,7 +290,8 @@ risk appetite under uncertainty: contempt keyed to color.
 Under 1/½/0 scoring any other draw value loses Elo by construction. Fishtest
 measures something else.
 
-What I want is more decisive chess, and Elo is the price.
+What I want is more decisive chess, that would in my opinion make for more
+"perfect" engines: White converted faster, black managed to convert more draws...
 
 ## Statistics
 
