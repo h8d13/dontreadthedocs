@@ -17,7 +17,6 @@ exclude:
   - "*.sh"
   - readme
   - tmpl.md
-  - imgdumps.md
 defaults:
   - scope:
       type: notes
