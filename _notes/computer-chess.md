@@ -423,8 +423,6 @@ than 0.5, the side that started with the advantage and let it end in a repetitio
 gets less. Color only matters because White starts with the advantage (and should
 develop well enough for Black to never gain tempo).
 
-Under 1/½/0 scoring this costs Elo. That is the trade.
-
 The AlphaZero paper is careful about symmetry on the board: "The rules of chess and
 shogi are asymmetric, and in general symmetries cannot be assumed."[^az] To my
 knowledge the reward did not get the same care: -1 for a loss, 0 for a draw, +1 for
