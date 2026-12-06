@@ -325,8 +325,7 @@ My target is best against best, and between equal engines under 1/½/0 scoring a
 other draw value loses Elo by construction. Fishtest measures something else.
 
 What I want is engines that play their side: White converting faster, Black holding
-more draws. Whether that adds up to more decisive chess overall is an open question,
-and Elo is the price.
+more draws. Whether that adds up to more decisive chess overall is an open question.
 
 ## Statistics
 
