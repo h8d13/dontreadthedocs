@@ -287,10 +287,10 @@ Black's strategy is to force the game toward this equilibrium.
 White's strategy is to prevent it.
 
 Today both sides pay the same price for a draw: 0.5. X moves that price, and both
-sides agree on the split (X and 1 − X), so there is no spread between them.
+sides agree on the split (X and 1 − X).
 
-The closer analogy is komi in Go: points handed to the second player to make up for
-not moving first, tuned over the years. Epp's 0.4–0.6 is the same idea.
+The spread is between types of draws: from which position, in how many moves,
+with a deficit or an advantage.
 
 ### The trade
 
