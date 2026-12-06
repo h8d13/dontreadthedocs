@@ -165,8 +165,8 @@ So how about BlackFish and WhiteFish, let's call it: [Tui and La](https://hero.f
 
 ## Trajectory
 
-What the eval does not carry is the trajectory: a 30-move forced repetition by the
-defender and a 150-move shuffle are both labelled 0.5.
+What the eval does not carry is the trajectory: a 30-move forced repetition (by who?)
+and a 150-move shuffle are both labelled 0.5.
 
 The closest anyone got, in
 [Stockfish#2953](https://github.com/official-stockfish/Stockfish/issues/2953), from
