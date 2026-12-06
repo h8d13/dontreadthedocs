@@ -634,10 +634,9 @@ Or inversely, are wins perfectly efficient, even agaisnt a new era of drawing.
 [^ahead]: CCRL 40/15 commented PGNs, 2025-12 to 2026-11, games with an average Elo of
     3500 or more. Per move, the mean of both engines' own evals; "ahead" is anything
     above 0.00. White is ahead at book exit in 86% of games (median +0.33) and stays
-    ahead for a median of 22 moves. CCRL has no single book ("Any generic", at most 12
-    moves per side) and the PGNs do not name it: 65% of these games leave book after 8
-    moves per side, 14% after 12, and 87% are part of a color-reversed pair. The 14%
-    whose line is in Stockfish's `8moves_v3` give 30.6, 9.1 and 11.6 of 51.3.
+    ahead for a median of 22 moves. Book, per CCRL's
+    [testing conditions](https://computerchess.org.uk/4040/about.html): "Any generic",
+    "limited to 12 moves per side maximum".
 
 [^reward]: Amodei, D., Olah, C., Steinhardt, J., Christiano, P., Schulman, J. & Mané, D.
     (2016). *Concrete Problems in AI Safety.*
