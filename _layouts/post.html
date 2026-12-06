@@ -6,7 +6,12 @@ layout: default
 <div class="progress"></div>
 <article{% if scope != "" %} style="timeline-scope: {{ scope }}"{% endif %}>
 	<h1>{{ page.title }}</h1>
-	<p class="meta">{{ page.date | date: "%-d %b %Y" }}{% include tags.html tags=page.tags link=true %}</p>
+	<p class="meta">{{ page.date | date: "%-d %b %Y" }}
+		{%- comment -%} _data/updated.yml is written by the pages workflow from git log {%- endcomment -%}
+		{%- assign born = page.date | date: "%F" -%}
+		{%- assign touched = site.data.updated[page.path] -%}
+		{%- if touched and touched != born %} · updated <time datetime="{{ touched }}">{{ touched | date: "%-d %b %Y" }}</time>{% endif -%}
+		{% include tags.html tags=page.tags link=true %}</p>
 	{% if page.description %}<p class="lead">{% include inline.html text=page.description %}</p>{% endif %}
 	{% include toc.html html=content %}
 	<div class="prose">
