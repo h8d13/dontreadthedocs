@@ -32,7 +32,8 @@ That splits into three separate asks:
 1. **Report:** show the per-color split in test results (start position or balanced
    book).
 2. **Search:** key the draw value to color and type of draw.
-3. **Training:** label drawn games by who was defending, how long it took and opening balance.
+3. **Training:** label drawn games by who was defending, the type of draw and opening
+   balance.
 
 ## Preface
 
@@ -101,8 +102,9 @@ most games would have the same outcome".[^epp]
 
 I argue that between the best engines scoring should be 0, X, 1, where X is the defender's
 share of a draw and the attacker gets 1 − X. The defender is always Black.
-X rises above 0.5 the larger the deficit the defender started with and the
-fewer moves it needed to force the draw. From White's side this is *"draw aversion"* or
+X rises above 0.5 the worse the defender's position was and the more the draw was
+forced on the board (repetition, perpetual, stalemate) rather than drifted into
+(50-move rule, adjudication). From White's side this is *"draw aversion"* or
 aggression; from Black's, *"draw seeking"* or survival.
 
 ### Developers already know
@@ -165,8 +167,9 @@ So how about BlackFish and WhiteFish, let's call it: [Tui and La](https://hero.f
 
 ## Trajectory
 
-What the eval does not carry is the trajectory: a 30-move forced repetition (by who?)
-and a 150-move shuffle are both labelled 0.5.
+What the eval does not carry is the trajectory: who forced the draw, from how bad a
+position, and how. A perpetual check found a queen down and a 150-move shuffle are both
+labelled 0.5.
 
 The closest anyone got, in
 [Stockfish#2953](https://github.com/official-stockfish/Stockfish/issues/2953), from
@@ -178,6 +181,11 @@ The closest anyone got, in
 It already says "on defense", and from the start position that side is Black. For
 White the count runs the other way: the longer it keeps the draw away, or the faster
 it converts, the better.
+
+"Fewer moves" there compares two engines defending the same opening. It is not a rule
+that short is good. Move count is relative to the type of draw, and how short is good
+depends on how bad the position was: from a lost one, a draw is worth it at any length
+([Example B](#example-b) took 55 moves).
 
 The quote is an observation about strong engines, not proof that rewarding short draws
 produces them: reward early repetition carelessly and you may just get engines that
@@ -194,7 +202,7 @@ draw.
 
 In search this is easy: the engine knows its color and the move count, which is where
 my experiment acts. In training there is a catch: the eval is a function of the
-position. It cannot see who started behind or how many moves the draw took, so a label
+position. It cannot see who started behind or how the draw came about, so a label
 that depends on the history averages out over similar positions.
 
 Two ways out: give the net the missing input (color, at least), or a separate output,
@@ -527,11 +535,12 @@ record from now on.
 And even putting colors aside (and the starting side or book advantage), the trajectory
 still carries how long a lead lasted and what kind of draw it was.
 
-Today every draw is 0.5. The label should depend on who was defending and how many
-moves it took: the side that started behind and forced the draw early gets more
-than 0.5, the side that started with the advantage and let it end in a repetition
-gets less. Color only matters because White starts with the advantage (and should
-develop well enough for Black to never gain tempo).
+Today every draw is 0.5. The label should depend on who was defending, how bad its
+position was and how the draw ended: the side that was behind and forced the draw gets
+more than 0.5, the side that had the advantage and let it end in a repetition gets
+less. Move count only compares draws of the same type. Color only matters because
+White starts with the advantage (and should develop well enough for Black to never gain
+tempo).
 
 The AlphaZero paper is careful about symmetry on the board: "The rules of chess and
 shogi are asymmetric, and in general symmetries cannot be assumed."[^az] The reward
