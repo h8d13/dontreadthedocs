@@ -476,8 +476,8 @@ sides, so they are the control.
 
 This didn't include re-training the net either, only the three options above. More of
 a fun thing to do (and a boring one to watch). Also it never accepts draw offers: every
-draw has to be forced on the board, so the move counts mean something (and it is
-funnier to waste compute).
+draw has to be forced on the board, so the move counts mean something. Signal, not noise.
+(And it is funnier to waste compute of your opponent).
 
 ## References
 
