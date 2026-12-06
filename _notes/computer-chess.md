@@ -29,7 +29,8 @@ and less to the other.
 
 That splits into three separate asks:
 
-1. **Report:** show the per-color split in test results.
+1. **Report:** show the per-color split in test results (start position or balanced
+   book).
 2. **Search:** key the draw value to color and type of draw.
 3. **Training:** label drawn games by who was defending, how long it took and opening balance.
 
@@ -98,7 +99,7 @@ expected score.
 Larry Kaufman is "all for this idea", while admitting "the benefit would be small,
 most games would have the same outcome".[^epp]
 
-I argue in engine "perfect play" scoring should be 0, X, 1, where X is the defender's
+I argue that between the best engines scoring should be 0, X, 1, where X is the defender's
 share of a draw and the attacker gets 1 − X. The defender is always Black.
 X rises above 0.5 the larger the deficit the defender started with and the
 fewer moves it needed to force the draw. From White's side this is *"draw aversion"* or
@@ -175,7 +176,8 @@ The closest anyone got, in
 > (on defense.)"
 
 It already says "on defense", and from the start position that side is Black. For
-White the count runs the other way: the longer it keeps the draw away, the better.
+White the count runs the other way: the longer it keeps the draw away, or the faster
+it converts, the better.
 
 The quote is an observation about strong engines, not proof that rewarding short draws
 produces them: reward early repetition carelessly and you may just get engines that
@@ -271,19 +273,22 @@ The pair system exists to eliminate color noise by averaging it out, for "a subs
 saving of testing resources".[^fmath] For Elo that is the right call.
 **For a different objective, the color noise IS the signal.**
 
-The fix is not patching any scoring system.
-[`fastchess`](https://github.com/Disservin/fastchess), the tool Fishtest workers
-(CPU contributors) run SPRT games with, has a `-noswap` option so that you can
-isolate asymmetric changes.
-
-There are similar options in other tools like `cutechess-cli`.
-
-Meaning a patch made by a contributor might actually hold a per-color signal.
+The fix is not patching any scoring system. A patch made by a contributor might
+already hold a per-color signal, and no new games are needed to see it: every pair
+has one game per color, so the split only needs counting.
 
 I'm not asking to change SPRT decisions, just to report the per-color split next to
 the pair vector. A Fishtest
 [run](https://tests.stockfishchess.org/api/get_run/640cf2c12644b62c3394d821) stores
 wins, losses, draws and the five pair counts, nothing by color.
+
+The split is meant for games from the start position or a balanced book, where the
+defender is Black. With an unbalanced book the opening picks the defender instead.
+
+Testing an engine that plays only one color is a different experiment. For that,
+[`fastchess`](https://github.com/Disservin/fastchess), the tool Fishtest workers
+(CPU contributors) run SPRT games with, has a `-noswap` option, and so do other tools
+like `cutechess-cli`.
 
 ## Analogy
 
