@@ -59,6 +59,13 @@ first-move advantage and would end games in style).
 The natural next step was to apply the same to a modern engine: give it a "personality"
 somehow. Color is the simplest one: play White like White and Black like Black.
 
+I have a vivid childhood memory of playing chess with my grandmother, where I had googled
+[Scholar's Mate](https://en.wikipedia.org/wiki/Scholar%27s_mate) and she never played
+with me ever again.
+
+The pattern works for both colors, on f7 for White and on f2 for Black, but White
+always gets there one move sooner. The first-move advantage in miniature.
+
 ## Chess is asymmetrical
 
 In [draw theory](https://en.wikipedia.org/wiki/Draw_(chess)), there are a few
