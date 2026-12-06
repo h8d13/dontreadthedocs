@@ -494,6 +494,31 @@ and a stricter rule would ask it to play on. I count it for Black anyway: the la
 goes by who started behind, and Black took the initiative by move 6 and had the draw
 by move 18.
 
+#### Example B
+
+Perpetual against a new queen: [lichess.org/qDzqxIhy](https://lichess.org/qDzqxIhy/black)
+
+Here Black is clearly the one behind: rated 2437 against 2985, and White's d-pawn
+cannot be stopped.
+
+Black does not try to stop it. It walks rook, bishop and two pawns up to the white king
+and lets the pawn queen.
+
+Ignore the threat → build a cage → check forever.
+
+```text
+43... Rxg3+  → the rook gets in: 44. Kh2 Re3
+46... f3+    → 46. axb6 gave White a second passed pawn; Black pushes its own
+47... Bg3    → bishop and f-pawn now cover f2, h2 and g2
+49... g4     → 49. d6 g4 50. d7: nothing stops the d-pawn
+50... Re2    → Black lets it queen
+51. d8=Q Rg2+ → White is a queen for a pawn up, with one legal move: 52. Kh1
+52... Rh2+   → the rook is covered by the bishop: 53. Kg1, again the only move
+55... Rg2+   → third repetition, draw
+```
+
+White ends 8 points of material ahead and cannot make a single free move.
+
 ## Conclusion
 
 This would move Qi's asymmetric-repetition thesis from rule-space to weight-space:
