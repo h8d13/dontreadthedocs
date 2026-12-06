@@ -101,11 +101,20 @@ Larry Kaufman is "all for this idea", while admitting "the benefit would be smal
 most games would have the same outcome".[^epp]
 
 I argue that between the best engines scoring should be 0, X, 1, where X is the defender's
-share of a draw and the attacker gets 1 − X. The defender is always Black.
+share of a draw and the attacker gets 1 − X. At move 0 the defender is always Black.
 X rises above 0.5 the worse the defender's position was and the more the draw was
 forced on the board (repetition, perpetual, stalemate) rather than drifted into
 (50-move rule, adjudication). From White's side this is *"draw aversion"* or
 aggression; from Black's, *"draw seeking"* or survival.
+
+After move 0, "defender" can mean three things:
+
+- **Start:** who began behind (Black, or whoever the book puts there).
+- **Defense:** who was actually worse, by how much and for how long.
+- **Ending:** who had the edge at the draw, and who forced it.
+
+Color only answers the first. When they disagree, X goes by the defense: if Black is
+ahead by move 12 and White forces a repetition on move 30, White held.
 
 ### Developers already know
 
@@ -157,7 +166,8 @@ The sharper version came from [@vdbergh](https://github.com/vdbergh) in
 > and this is precisely what SF computes."
 
 He is right that "every Black draw gets a bonus" double-counts when Black is the one
-ahead. Color is only my proxy for the side that carried the deficit.
+ahead. Color only says who started behind: a proxy for the side that carried the
+deficit, good for as long as the two agree.
 
 Stockfish does turn its eval into win/draw/loss odds, but that model has two inputs,
 the eval and the material left on the board, and is the same for both sides.[^wdl]
@@ -166,6 +176,14 @@ It says how likely a draw is, not how it was reached.
 So how about BlackFish and WhiteFish, let's call it: [Tui and La](https://hero.fandom.com/wiki/Tui_%26_La).
 
 ## Trajectory
+
+Why should two identical final positions get the same reward if the paths that led to
+them were completely different?
+
+For the eval they should: it predicts what comes next, and that depends only on the
+position. The reward is another matter: it scores the game that was played. The rules
+already look at the path: threefold repetition and the 50-move rule are about the
+history, not the board.
 
 What the eval does not carry is the trajectory: who forced the draw, from how bad a
 position, and how. A perpetual check found a queen down and a 150-move shuffle are both
@@ -178,9 +196,9 @@ The closest anyone got, in
 > "When both engines draw an opening, the better engine draws in fewer moves
 > (on defense.)"
 
-It already says "on defense", and from the start position that side is Black. For
-White the count runs the other way: the longer it keeps the draw away, or the faster
-it converts, the better.
+It already says "on defense", and from the start position that side is usually
+Black. For White the count runs the other way: the longer it keeps the draw away, or
+the faster it converts, the better.
 
 "Fewer moves" there compares two engines defending the same opening. It is not a rule
 that short is good. Move count is relative to the type of draw, and how short is good
@@ -261,7 +279,7 @@ the pair vector. A Fishtest
 wins, losses, draws and the five pair counts, nothing by color.
 
 The split is meant for games from the start position or a balanced book, where the
-defender is Black. With an unbalanced book the opening picks the defender instead.
+side that starts behind is Black. With an unbalanced book the opening picks it instead.
 
 Testing an engine that plays only one color is a different experiment. For that,
 [`fastchess`](https://github.com/Disservin/fastchess), the tool Fishtest workers
@@ -467,7 +485,7 @@ sides, so they are the control.
 
 This didn't include re-training the net either, only the three options above. More of
 a fun thing to do (and a boring one to watch). Also it never accepts draw offers: every
-draw has to be forced on the board, so the move counts mean something. Signal, not noise.
+draw has to be forced on the board, so the move counts mean something.
 (And it is funnier to waste your opponent's compute.)
 
 #### Example A
@@ -495,10 +513,12 @@ the next move.
 
 And this is all from the very first moves of the game.
 
-Black is +0.32 when it repeats, so by the eval it is the better side taking the draw,
-and a stricter rule would ask it to play on. I count it for Black anyway: the label
-goes by who started behind, and Black took the initiative by move 6 and had the draw
-by move 18.
+Here the three readings split. Start: Black. Defense: over by move 6, when Black took
+the initiative. Ending: Black is +0.32 and is the one repeating, so a stricter rule
+would ask it to play on.
+
+I count it for Black anyway, on the start alone: behind at move 1, draw by move 18.
+White earns nothing either way: it did not hold, it was let off.
 
 #### Example B
 
@@ -536,9 +556,9 @@ still carries how long a lead lasted and what kind of draw it was.
 Today every draw is 0.5. The label should depend on who was defending, how bad its
 position was and how the draw ended: the side that was behind and forced the draw gets
 more than 0.5, the side that had the advantage and let it end in a repetition gets
-less. Move count only compares draws of the same type. Color only matters because
-White starts with the advantage (and should develop well enough for Black to never gain
-tempo).
+less. Move count only compares draws of the same type. Color says who starts behind,
+not who ended up defending: it matters because White starts with the advantage (and
+should develop well enough for Black to never gain tempo).
 
 The "how" is clearly up for debate, and the "why" is aimed to be mostly answered here.
 
