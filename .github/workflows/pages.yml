@@ -20,11 +20,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0 # full history: last commit per note
-      - name: last commit date per note
+      - name: last commit time per note
         run: |
           mkdir -p _data
           for NOTE in _notes/*.md; do
-            printf '"%s": "%s"\n' "$NOTE" "$(git log -1 --format=%cs -- "$NOTE")"
+            printf '"%s": "%s"\n' "$NOTE" "$(git log -1 --format=%cI -- "$NOTE")"
           done > _data/updated.yml
           cat _data/updated.yml
       - uses: actions/configure-pages@v5
