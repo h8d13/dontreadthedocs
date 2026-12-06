@@ -30,8 +30,8 @@ and less to the other.
 That splits into three separate asks:
 
 1. **Report:** show the per-color split in test results.
-2. **Search:** key the draw value to color (what my experiment does).
-3. **Training:** label drawn games by who was defending and how long it took.
+2. **Search:** key the draw value to color and type of draw.
+3. **Training:** label drawn games by who was defending, how long it took and opening balance.
 
 ## Preface
 
@@ -544,5 +544,3 @@ draw has to be forced on the board, so the move counts mean something. Signal, n
 
 [^c960]: Barthelemy, M. (2025). *Not all Chess960 positions are equally complex.*
     [arXiv:2512.14319](https://arxiv.org/abs/2512.14319). Stockfish 17.1, depth 30.
-
----
