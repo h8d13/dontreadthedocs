@@ -98,11 +98,11 @@ expected score.
 Larry Kaufman is "all for this idea", while admitting "the benefit would be small,
 most games would have the same outcome".[^epp]
 
-I argue the scoring should be 0, X, 1, where X is the defender's share of a draw and the
-attacker gets 1 − X. When two top engines play each other in self-play, the defender is
-always Black. X rises above 0.5 the larger the deficit the defender started with and the
-fewer moves it needed to force the draw. From White's side this is *"draw aversion"*;
-from Black's, *"draw seeking"*.
+I argue in engine "perfect play" scoring should be 0, X, 1, where X is the defender's
+share of a draw and the attacker gets 1 − X. The defender is always Black.
+X rises above 0.5 the larger the deficit the defender started with and the
+fewer moves it needed to force the draw. From White's side this is *"draw aversion"* or
+aggression; from Black's, *"draw seeking"* or survival.
 
 ### Developers already know
 
