@@ -91,10 +91,11 @@ expected score.
 Larry Kaufman is "all for this idea", while admitting "the benefit would be small,
 most games would have the same outcome".[^epp]
 
-I argue the scoring should be 0, X, 1, where X is the defender's share of a draw and
-the attacker gets 1 − X. X rises above 0.5 the larger the deficit the defender started
-with and the fewer moves it needed to force the draw. From White's side this is
-_"draw aversion"_; from Black's, _"draw seeking"_.
+I argue the scoring should be 0, X, 1, where X is the defender's share of a draw and the
+attacker gets 1 − X. When two top engines play each other in self-play, the defender is
+always Black. X rises above 0.5 the larger the deficit the defender started with and the
+fewer moves it needed to force the draw. From White's side this is *"draw aversion"*;
+from Black's, *"draw seeking"*.
 
 ### Developers already know
 
@@ -182,10 +183,13 @@ a mix of the outcome of the game and the score", so the outcome label is where a
 gets its value; and "datagen games are adjudicated", so few of them run to a natural
 draw.
 
-There is a catch: the eval is a function of the position. It cannot see who started
-behind or how many moves the draw took, so a label that depends on the history
-averages out over similar positions unless the net gets new inputs (color, at least).
-That part is open.
+In search this is easy: the engine knows its color and the move count, which is where
+my experiment acts. In training there is a catch: the eval is a function of the
+position. It cannot see who started behind or how many moves the draw took, so a label
+that depends on the history averages out over similar positions.
+
+Two ways out: give the net the missing input (color, at least), or a separate output,
+the way Leela's moves-left head predicts how many moves remain.[^mlh]
 
 ### Example
 
@@ -399,8 +403,8 @@ with 959 of the 960 favoring White.[^c960]
 ## Perception
 
 Perception of a scorecard: let's take Magnus Carlsen's Lichess history
-under the username [`DrNykterstein`](https://lichess.org/@/DrNykterstein) (who
-known for creating chaos even as Black), split by color:
+under the username [`DrNykterstein`](https://lichess.org/@/DrNykterstein) (known
+for creating chaos even as Black), split by color:
 
 | Color | Games | W    | W%     | D   | D%    | L    | L%     |
 |-------|-------|------|--------|-----|-------|------|--------|
@@ -435,8 +439,8 @@ the rules stay untouched, what changes is the label a drawn game gets in trainin
 It also asks for one extra metric, the per-color split, which costs almost nothing to
 record from now on.
 
-And even, putting aside from the colors (and starting side/advantage from book):
-the trajectory implies length of a predicted lead and type of draws.
+And even putting colors aside (and the starting side or book advantage), the trajectory
+still carries how long a lead lasted and what kind of draw it was.
 
 Today every draw is 0.5. The label should depend on who was defending and how many
 moves it took: the side that started behind and forced the draw early gets more
@@ -459,25 +463,26 @@ curl -s "https://lichess.org/api/games/user/h8d13"
 
 Engine: patched Stockfish with `BlackDrawValue`, `BlackLMRBias`, `BlackRepPenalty`
 
-The engine played in about 48h only as black:
+In about 48h the engine played only as Black:
 
 177 games: 19W / 155D / 3L
 
-    Rating: 2204 → 2850 (+646)
-    Win rate: 10.7%
-    Draw rate: 87.6%
-    Loss rate: 1.7%
+```text
+Rating: 2204 → 2850 (+646)
+Win rate: 10.7%
+Draw rate: 87.6%
+Loss rate: 1.7%
+```
 
-Only 3 losses, all to 2975+ opponents (first to beat us RaspFish then Fischer_Bot,
-both 3k+).
+Only 3 losses, all to 2975+ opponents (first RaspFish, then Fischer_Bot, both 3k+).
 
-As an experiment, didn't include a baseline as most instances are Stockfish that play both
+There is no separate baseline: most opponents are Stockfish instances that play both
 sides, so they are the control.
 
 This didn't include re-training the net either, only the three options above. More of
 a fun thing to do (and a boring one to watch). Also it never accepts draw offers: every
 draw has to be forced on the board, so the move counts mean something. Signal, not noise.
-(And it is funnier to waste compute of your opponent).
+(And it is funnier to waste your opponent's compute.)
 
 ## References
 
@@ -499,6 +504,9 @@ draw has to be forced on the board, so the move counts mean something. Signal, n
 [^wdl]: `win_rate_model` in
     [`uci.cpp`](https://github.com/official-stockfish/Stockfish/blob/master/src/uci.cpp),
     fitted in [WDL_model](https://github.com/official-stockfish/WDL_model).
+
+[^mlh]: Klein, D. (2022). *Neural Networks for Chess*, section 4.4.2.
+    [arXiv:2209.01506](https://arxiv.org/abs/2209.01506)
 
 [^sfpr]: Example PR:
     [official-stockfish/Stockfish#6706](https://github.com/official-stockfish/Stockfish/pull/6706),
