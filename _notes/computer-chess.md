@@ -433,15 +433,13 @@ And the average game length, in moves:
 
 ### Experiment
 
-All games are available at [lichess.org/@/h8d13](https://lichess.org/@/h8d13), or:
-
-```sh
-curl -s "https://lichess.org/api/games/user/h8d13"
-```
+All games are available at [lichess.org/@/h8d13](https://lichess.org/@/h8d13)
 
 Engine: patched Stockfish with `BlackDrawValue`, `BlackLMRBias`, `BlackRepPenalty`
 
-In about 24h the engine played only as Black:
+(Grid tested on self-play vs Stock)
+
+In about 24h the engine played, **only as Black:**
 
 177 games: 19W / 155D / 3L
 
@@ -541,6 +539,8 @@ more than 0.5, the side that had the advantage and let it end in a repetition ge
 less. Move count only compares draws of the same type. Color only matters because
 White starts with the advantage (and should develop well enough for Black to never gain
 tempo).
+
+The "how" is clearly up for debate, and the "why" is aimed to be mostly answered here.
 
 The AlphaZero paper is careful about symmetry on the board: "The rules of chess and
 shogi are asymmetric, and in general symmetries cannot be assumed."[^az] The reward
