@@ -104,8 +104,10 @@ I argue that between the best engines scoring should be 0, X, 1, where X is the 
 share of a draw and the attacker gets 1 − X. At move 0 the defender is always Black.
 X rises above 0.5 the worse the defender's position was and the more the draw was
 forced on the board (repetition, perpetual, stalemate) rather than drifted into
-(50-move rule, adjudication). From White's side this is *"draw aversion"* or
-aggression; from Black's, *"draw seeking"* or survival.
+(50-move rule, adjudication). 
+
+From White's side this is *"draw aversion"* or aggression; from Black's, 
+*"draw seeking"* or survival.
 
 After move 0, "defender" can mean three things:
 
@@ -115,6 +117,12 @@ After move 0, "defender" can mean three things:
 
 Color only answers the first. When they disagree, X goes by the defense: if Black is
 ahead by move 12 and White forces a repetition on move 30, White held.
+
+But again, in "perfect play" this is the less common case. In 114,254 CCRL games
+between 3500+ engines, the engines play 53 moves on average once the book ends. Going
+by their own evals, White is ahead for 33 of those, Black for 8, and 12 are dead
+level.[^ahead] Among the draws, Black is never ahead in 54%, and ahead for longer
+than White in 18%.
 
 ### Developers already know
 
@@ -567,6 +575,15 @@ shogi are asymmetric, and in general symmetries cannot be assumed."[^az] The rew
 did not get the same care: -1 for a loss, 0 for a draw, +1 for a win, whatever the
 color.
 
+This is a fundamental issue in reinforcement learning: the agent doesn't discover what
+you meant by good behavior. It discovers what you actually rewarded.[^reward]
+
+Perhaps engines can become substantially better at converting difficult positions 
+into draws without becoming stronger in conventional Elo terms.
+
+An engine incentivized to find the shortest viable path to a satisfactory outcome.
+Or inversely, are wins perfectly efficient, even agaisnt a new era of drawing.
+
 ## References
 
 [^tb]: [Endgame tablebase](https://en.wikipedia.org/wiki/Endgame_tablebase), Wikipedia:
@@ -613,6 +630,20 @@ color.
     [arXiv:1712.01815](https://arxiv.org/abs/1712.01815). Match numbers from
     Table 2. The "asymmetric" sentence is about board symmetries, not colors. The
     game outcome z is "−1 for a loss, 0 for a draw, and +1 for a win".
+
+[^ahead]: CCRL 40/15 commented PGNs, 2025-12 to 2026-11, games with an average Elo of
+    3500 or more. Per move, the mean of both engines' own evals; "ahead" is anything
+    above 0.00. White is ahead at book exit in 86% of games (median +0.33) and stays
+    ahead for a median of 22 moves. CCRL has no single book ("Any generic", at most 12
+    moves per side) and the PGNs do not name it: 65% of these games leave book after 8
+    moves per side, 14% after 12, and 87% are part of a color-reversed pair. The 14%
+    whose line is in Stockfish's `8moves_v3` give 30.6, 9.1 and 11.6 of 51.3.
+
+[^reward]: Amodei, D., Olah, C., Steinhardt, J., Christiano, P., Schulman, J. & Mané, D.
+    (2016). *Concrete Problems in AI Safety.*
+    [arXiv:1606.06565](https://arxiv.org/abs/1606.06565), on reward hacking. The
+    textbook version is Sutton, R.S. & Barto, A.G. (2018). *Reinforcement Learning: An
+    Introduction*, 2nd ed., section 3.2, "Goals and Rewards".
 
 [^brams]: Reported in Brams, S.J. & Ismail, M.S. (2021). *Fairer Chess: A Reversal of
     Two Opening Moves in Chess Creates Balance Between White and Black.*
