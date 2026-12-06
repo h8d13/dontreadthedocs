@@ -427,17 +427,6 @@ for creating chaos even as Black), split by color:
 > even though it's already remarkably low.
 > And about a ~7 pp positive delta on wins as White.
 
-And the average game length, in moves:
-
-| Color | All  | W    | D    | L    |
-|-------|------|------|------|------|
-| White | 42.3 | 39.6 | 59.4 | 46.1 |
-| Black | 43.1 | 40.4 | 57.7 | 44.7 |
-| Total | 42.7 | 39.9 | 58.4 | 45.4 |
-
-> He wins about a move faster as White, and his draws as Black are about two moves
-> shorter.
-
 Now this is highly impressive, well, it's the best player in the world...
 
 But what if his score was closer to:
@@ -452,6 +441,17 @@ against the 70.3% he actually scores as Black.
 Against weaker opposition a draw as Black is a bad result, so what a draw is worth
 depends on opponent strength first and color second. That is why the target is best
 against best: when both sides are equal, color is what remains.
+
+And the average game length, in moves:
+
+| Color | All  | W    | D    | L    |
+|-------|------|------|------|------|
+| White | 42.3 | 39.6 | 59.4 | 46.1 |
+| Black | 43.1 | 40.4 | 57.7 | 44.7 |
+| Total | 42.7 | 39.9 | 58.4 | 45.4 |
+
+> He wins about a move faster as White, and his draws as Black are about two moves
+> shorter.
 
 ## Conclusion
 
