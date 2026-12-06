@@ -498,9 +498,6 @@ by move 18.
 
 Perpetual against a new queen: [lichess.org/qDzqxIhy](https://lichess.org/qDzqxIhy/black)
 
-Here Black is clearly the one behind: rated 2437 against 2985, and White's d-pawn
-cannot be stopped.
-
 Black does not try to stop it. It walks rook, bishop and two pawns up to the white king
 and lets the pawn queen.
 
