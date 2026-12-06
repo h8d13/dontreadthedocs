@@ -200,36 +200,6 @@ that depends on the history averages out over similar positions.
 Two ways out: give the net the missing input (color, at least), or a separate output,
 the way Leela's moves-left head predicts how many moves remain.[^mlh]
 
-### Example
-
-Black tempo draw: [lichess.org/V4M3ygvW](https://lichess.org/V4M3ygvW/black)
-
-This is an odd one: 6... Bg4 looks like a weird queen throw-away, but SF 19 at
-depth 40 has it as the best move (+0.32 for Black). The white king has already been
-displaced, which means no castling.
-
-Black gets the queen back, takes a pawn in the process and forces a draw a few
-moves later.
-
-Offer material (with threat) → force White's response → gain initiative on
-the next move.
-
-```text
-4... Qh4+   → 5. Kf1 (Ke2, Kd2 and g3 are legal, but worse): no more castling
-6... Bg4    → queen left hanging: 7. Nxh4 Bxd1 trades queens
-8... Bxc2   → White did not recapture on d1, so the bishop walks out with a pawn
-14... Nc2   → White MUST move the attacked rook: 15. Rc1
-15... Nd4   → 16. Re1 Nc2: repeat or concede something
-18... Nc2   → third repetition, draw
-```
-
-And this is all from the very first moves of the game.
-
-Black is +0.32 when it repeats, so by the eval it is the better side taking the draw,
-and a stricter rule would ask it to play on. I count it for Black anyway: the label
-goes by who started behind, and Black took the initiative by move 6 and had the draw
-by move 18.
-
 ## How Fishtest measures
 
 ### Openings
@@ -453,28 +423,6 @@ And the average game length, in moves:
 > He wins about a move faster as White, and his draws as Black are about two moves
 > shorter.
 
-## Conclusion
-
-This would move Qi's asymmetric-repetition thesis from rule-space to weight-space:
-the rules stay untouched, what changes is the label a drawn game gets in training.
-
-It also asks for one extra metric, the per-color split, which costs almost nothing to
-record from now on.
-
-And even putting colors aside (and the starting side or book advantage), the trajectory
-still carries how long a lead lasted and what kind of draw it was.
-
-Today every draw is 0.5. The label should depend on who was defending and how many
-moves it took: the side that started behind and forced the draw early gets more
-than 0.5, the side that started with the advantage and let it end in a repetition
-gets less. Color only matters because White starts with the advantage (and should
-develop well enough for Black to never gain tempo).
-
-The AlphaZero paper is careful about symmetry on the board: "The rules of chess and
-shogi are asymmetric, and in general symmetries cannot be assumed."[^az] The reward
-did not get the same care: -1 for a loss, 0 for a draw, +1 for a win, whatever the
-color.
-
 ### Experiment
 
 All games are available at [lichess.org/@/h8d13](https://lichess.org/@/h8d13), or:
@@ -515,6 +463,58 @@ This didn't include re-training the net either, only the three options above. Mo
 a fun thing to do (and a boring one to watch). Also it never accepts draw offers: every
 draw has to be forced on the board, so the move counts mean something. Signal, not noise.
 (And it is funnier to waste your opponent's compute.)
+
+#### Example A
+
+Black tempo draw: [lichess.org/V4M3ygvW](https://lichess.org/V4M3ygvW/black)
+
+This is an odd one: 6... Bg4 looks like a weird queen throw-away, but SF 19 at
+depth 40 has it as the best move (+0.32 for Black). The white king has already been
+displaced, which means no castling.
+
+Black gets the queen back, takes a pawn in the process and forces a draw a few
+moves later.
+
+Offer material (with threat) → force White's response → gain initiative on
+the next move.
+
+```text
+4... Qh4+   → 5. Kf1 (Ke2, Kd2 and g3 are legal, but worse): no more castling
+6... Bg4    → queen left hanging: 7. Nxh4 Bxd1 trades queens
+8... Bxc2   → White did not recapture on d1, so the bishop walks out with a pawn
+14... Nc2   → White MUST move the attacked rook: 15. Rc1
+15... Nd4   → 16. Re1 Nc2: repeat or concede something
+18... Nc2   → third repetition, draw
+```
+
+And this is all from the very first moves of the game.
+
+Black is +0.32 when it repeats, so by the eval it is the better side taking the draw,
+and a stricter rule would ask it to play on. I count it for Black anyway: the label
+goes by who started behind, and Black took the initiative by move 6 and had the draw
+by move 18.
+
+## Conclusion
+
+This would move Qi's asymmetric-repetition thesis from rule-space to weight-space:
+the rules stay untouched, what changes is the label a drawn game gets in training.
+
+It also asks for one extra metric, the per-color split, which costs almost nothing to
+record from now on.
+
+And even putting colors aside (and the starting side or book advantage), the trajectory
+still carries how long a lead lasted and what kind of draw it was.
+
+Today every draw is 0.5. The label should depend on who was defending and how many
+moves it took: the side that started behind and forced the draw early gets more
+than 0.5, the side that started with the advantage and let it end in a repetition
+gets less. Color only matters because White starts with the advantage (and should
+develop well enough for Black to never gain tempo).
+
+The AlphaZero paper is careful about symmetry on the board: "The rules of chess and
+shogi are asymmetric, and in general symmetries cannot be assumed."[^az] The reward
+did not get the same care: -1 for a loss, 0 for a draw, +1 for a win, whatever the
+color.
 
 ## References
 
