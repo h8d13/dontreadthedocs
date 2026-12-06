@@ -22,9 +22,9 @@ What we have is closer to the "draw death" players feared: engines at 3600 Elo d
 91% of their games.
 
 Every one of those draws is scored 0.5 for both sides, as if the game were
-**symmetric**. White moves first, so it is not. 
+**symmetric**. White moves first, so it is not.
 
-My thesis: a draw should be worth more to the side that was defending 
+My thesis: a draw should be worth more to the side that was defending
 and less to the other.
 
 That splits into three separate asks:
@@ -86,7 +86,7 @@ openings, the SPRT test methodology and the NN training.
 
 Valuing a draw by color already exists for humans: Armageddon gives Black draw odds,
 and Ed Epp proposed scoring draws 0.4–0.6 so that White and Black have the same
-expected score. 
+expected score.
 
 Larry Kaufman is "all for this idea", while admitting "the benefit would be small,
 most games would have the same outcome".[^epp]
@@ -435,6 +435,9 @@ the rules stay untouched, what changes is the label a drawn game gets in trainin
 It also asks for one extra metric, the per-color split, which costs almost nothing to
 record from now on.
 
+And even, putting aside from the colors (and starting side):
+the trajectory implies length of a predicted lead and type of draws.
+
 Today every draw is 0.5. The label should depend on who was defending and how many
 moves it took: the side that started behind and forced the draw early gets more
 than 0.5, the side that started with the advantage and let it end in a repetition
@@ -469,7 +472,7 @@ Only 3 losses, all to 2975+ opponents (first to beat us RaspFish then Fischer_Bo
 both 3k+).
 
 As an experiment, didn't include a baseline as most instances are Stockfish that play both
-sides, so they are the control. 
+sides, so they are the control.
 
 This didn't include re-training the net either, only the three options above. More of
 a fun thing to do (and a boring one to watch). Also it never accepts draw offers: every
