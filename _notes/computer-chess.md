@@ -435,7 +435,7 @@ the rules stay untouched, what changes is the label a drawn game gets in trainin
 It also asks for one extra metric, the per-color split, which costs almost nothing to
 record from now on.
 
-And even, putting aside from the colors (and starting side):
+And even, putting aside from the colors (and starting side/advantage from book):
 the trajectory implies length of a predicted lead and type of draws.
 
 Today every draw is 0.5. The label should depend on who was defending and how many
