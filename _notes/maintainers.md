@@ -1,7 +1,7 @@
 ---
 date: 2026-12-13
 title: Maintainers
-description: Package management
+description: Developer time is the scarce resource.
 tags: [arch]
 ---
 
