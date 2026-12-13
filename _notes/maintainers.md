@@ -136,6 +136,10 @@ love to know how much time a big project spends on that instead of the actual so
 In my article on minimalism I mostly looked at how much code a feature costs. There's a
 human cost too.
 
+As SebastianLarsdatter put it on Reddit, developer time:
+
+> is something that is in very short supply all across the open source eco system.
+
 `archinstall` itself has gone quiet too: no release the whole summer, 100+ commits sitting
 on master that were not in users' hands. I practically begged for a release in September.
 And since then has been close to nothing, not a
