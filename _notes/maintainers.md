@@ -190,7 +190,7 @@ When a feature does land, it is not discussed enough or checked so that it will 
 
 A feature takes an afternoon. It gets merged, the contributor leaves, and five years later
 someone else is debugging it against a new version of some library. Writing it was the
-cheap part.
+(relatively) cheap part.
 
 So when asking for a feature, you're not just asking someone to write it, you're asking
 someone to keep it alive, document it, test it, etc.
