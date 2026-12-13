@@ -8,10 +8,8 @@ layout: default
 	<h1>{{ page.title }}</h1>
 	<p class="meta">{{ page.date | date: "%-d %b %Y" }}
 		{%- comment -%} _data/updated.yml is written by the pages workflow from git log {%- endcomment -%}
-		{%- assign born = page.date | date: "%F" -%}
 		{%- assign touched = site.data.updated[page.path] -%}
-		{%- assign touched_day = touched | slice: 0, 10 -%}
-		{%- if touched and touched_day != born %} · updated <time datetime="{{ touched }}">{{ touched | date: "%-d %b %Y %H:%M" }}</time>{% endif -%}
+		{%- if touched %} · updated <time datetime="{{ touched }}">{{ touched | date: "%-d %b %Y %H:%M" }}</time>{% endif -%}
 		{% include tags.html tags=page.tags link=true %}</p>
 	{% if page.description %}<p class="lead">{% include inline.html text=page.description %}</p>{% endif %}
 	{% include toc.html html=content %}
