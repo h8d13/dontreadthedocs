@@ -18,7 +18,9 @@ The GitLab one I don't really buy: I got my account two days after asking for it
 One thing he said is particularly sad: database signing.
 He implemented it over a decade ago, and Arch's official repositories still
 don't use it. Packages are signed, the databases
-describing them are not.
+describing them are not. That leaves room for a
+[malicious mirror](https://www2.cs.arizona.edu/~jhh/papers/ccs08.pdf) to serve an altered
+database: hold back updates, or point to older (still signed) vulnerable packages.
 
 A security feature just sitting there...
 
