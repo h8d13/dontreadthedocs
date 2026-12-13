@@ -188,10 +188,14 @@ flowchart TD
     src["📂 Source"] -- build --> pkg["📦 Package"]
     pkg -- upload --> repo["🗄️ Repository"]
   end
+  subgraph infra["Infrastructure"]
+    mirrors["🌐 Mirrors"]
+  end
   subgraph downstream["Downstream: users"]
     pm["🗄️ Package management"] -- install --> sys["💻 System"]
   end
-  repo -- sync --> pm
+  repo -- mirror --> mirrors
+  mirrors -- sync --> pm
 ```
 
 ## Contributions
