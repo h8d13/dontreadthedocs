@@ -134,8 +134,7 @@ package building. Their releases need to stay in line, but they're different job
 regardless.
 
 Split up, someone could take over a smaller project they actually understand, without
-first learning all of `pacman`. Which is exactly what helps a project survive its
-maintainer leaving.
+first learning all of `pacman`. Clear areas, each with someone who owns it.
 
 There is a rust equivalent being built
 [here](https://gitlab.archlinux.org/dvzrv/justpkg/-/work_items/2) too, with its own
