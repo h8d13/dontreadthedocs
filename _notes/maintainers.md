@@ -112,6 +112,13 @@ doesn't currently cover what a user expects. That's
 [planned](https://gitlab.archlinux.org/archlinux/alpm/alpm/-/milestones/5), due end of
 2025, and still open.
 
+The two remaining pieces, a
+[dependency resolver](https://gitlab.archlinux.org/archlinux/alpm/alpm/-/work_items/194)
+and [local database support](https://gitlab.archlinux.org/archlinux/alpm/alpm/-/work_items/189),
+were picked up in late 2025 and have been open since. New funding came in 2026 (Prototype
+Fund, June to November), but for [`justpkg`](https://gitlab.archlinux.org/dvzrv/justpkg),
+a package build tool, not the user-facing part.
+
 ## Moving `makepkg` and friends
 
 I believe this to be wrongly seated into the `pacman` codebase (along with other
