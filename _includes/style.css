@@ -536,6 +536,16 @@ html {
 	}
 }
 
+.meta .source {
+	margin-inline-start: 0.75rem;
+	color: var(--fd-muted-foreground);
+	vertical-align: middle;
+}
+
+.meta .source:hover {
+	color: var(--fd-foreground);
+}
+
 /* tags: inline after date in .meta */
 .tags {
 	display: inline-flex;

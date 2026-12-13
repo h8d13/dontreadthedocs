@@ -10,7 +10,9 @@ layout: default
 		{%- comment -%} _data/updated.yml is written by the pages workflow from git log {%- endcomment -%}
 		{%- assign touched = site.data.updated[page.path] -%}
 		{%- if touched %} · updated <time datetime="{{ touched }}">{{ touched | date: "%-d %b %Y %H:%M" }}</time>{% endif -%}
-		{% include tags.html tags=page.tags link=true %}</p>
+		{% include tags.html tags=page.tags link=true %}
+		{%- comment -%} site.github comes from jekyll-github-metadata (bundled in pages builds) {%- endcomment -%}
+		<a class="source" href="{{ site.github.repository_url }}/blob/master/{{ page.path }}" title="View on GitHub" aria-label="View on GitHub"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></a></p>
 	{% if page.description %}<p class="lead">{% include inline.html text=page.description %}</p>{% endif %}
 	{% include toc.html html=content %}
 	<div class="prose">
