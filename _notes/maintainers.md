@@ -130,8 +130,8 @@ I believe `makepkg` is misplaced within the `pacman` codebase (along with other
 "modules") that deserve their own appropriate issue/work trackers.
 
 Knowing how to resolve and apply package transactions doesn't mean you should also own
-package building. Related, but different jobs, possibly different people and release
-cycles.
+package building. Their releases need to stay in line, but they're different jobs
+regardless.
 
 Split up, someone could take over a smaller project they actually understand, without
 first learning all of `pacman`. Which is exactly what helps a project survive its
