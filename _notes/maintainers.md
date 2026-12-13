@@ -274,6 +274,9 @@ Paying maintainers would help, but several of Allan's reasons wouldn't go away w
 salary. And telling people not to build alternatives to protect someone's motivation isn't
 the answer either.
 
+## Conclusion
+
 A project that can survive the
 [departure of its maintainer](https://gitlab.archlinux.org/archlinux/infrastructure/-/work_items/889)
-is a more reliable project.
+is a more reliable project. Being loyal to your work sometimes means that you do less
+of more important stuff (like onboarding good maintainers or reviewing a critical issue).
