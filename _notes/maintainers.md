@@ -251,7 +251,7 @@ A feature takes an afternoon. It gets merged, the contributor leaves, and five y
 someone else is debugging it against a new version of some library. Writing it was the
 (relatively) cheap part.
 
-So when asking for a feature, you're not just asking someone to write it, you're asking
+So a feature request isn't "just do it": you're asking
 someone to keep it alive, document it, test it, etc.
 
 Another reason I like cutting features and dependencies: less stuff for somebody to deal
