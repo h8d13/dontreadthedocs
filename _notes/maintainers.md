@@ -98,18 +98,19 @@ A rewrite has a clear deliverable. The existing one... "`pacman` still works"?
 A rewrite also gets a lot for free. In `puck` you can do differential testing against C
 implementation: when unsure how something should behave, I just check what `pacman` does.
 
-That's huge. Twenty years of weird edge cases, already found for me. Similarly,
-the work is already done for lots of things in [`alpm`](https://gitlab.archlinux.org/archlinux/alpm/alpm)
-
-But to my knowledge this doesn't currently cover what a user expects. That's
-[planned](https://gitlab.archlinux.org/archlinux/alpm/alpm/-/milestones/5), due end of
-2025, and still open.
+That alone is over twenty years of weird edge cases, already found for me.
 
 The original devs had to find those cases themselves, decide what to do with them and
 implement it. How much of a rewrite's "speed" is really just reusing that work?
 
 (Not an argument against rewrites, that would be funny coming from me.) That earlier work
 just becomes invisible once it's no longer anyone's individual contribution.
+
+The work is also already done for lots of things in
+[`alpm`](https://gitlab.archlinux.org/archlinux/alpm/alpm). But to my knowledge this
+doesn't currently cover what a user expects. That's
+[planned](https://gitlab.archlinux.org/archlinux/alpm/alpm/-/milestones/5), due end of
+2025, and still open.
 
 ## Moving `makepkg` and friends
 
