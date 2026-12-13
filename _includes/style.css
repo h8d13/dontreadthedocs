@@ -583,3 +583,8 @@ a.tag:hover {
 main:has(.tag-group:target) .tag-group:not(:target) {
 	display: none;
 }
+
+/* rendered ```mermaid blocks */
+pre.mermaid {
+	text-align: center;
+}

@@ -182,6 +182,18 @@ mindmap
       📚️ alpm-parsers
 ```
 
+```mermaid
+flowchart TD
+  subgraph upstream["Upstream: maintainers"]
+    src["📂 Source"] -- build --> pkg["📦 Package"]
+    pkg -- upload --> repo["🗄️ Repository"]
+  end
+  subgraph downstream["Downstream: users"]
+    pm["🗄️ Package management"] -- install --> sys["💻 System"]
+  end
+  repo -- sync --> pm
+```
+
 ## Contributions
 
 AI-generated bug reports were another of Allan's points. I already
