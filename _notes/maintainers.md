@@ -13,6 +13,8 @@ His reasons: AI-generated bug reports, GitLab account hassle, an
 [unresolved bug in the download code](https://gitlab.archlinux.org/pacman/pacman/-/work_items/297)
 introduced by another maintainer, and a well-funded Rust implementation of `pacman`.
 
+The GitLab one I don't really buy: I got my account two days after asking for it.
+
 One thing he said is particularly sad: database signing.
 He implemented it over a decade ago, and Arch's official repositories still
 don't use it. Packages are signed, the databases
