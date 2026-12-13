@@ -130,7 +130,7 @@ generated it doesn't need to understand the code, or even check the bug is real.
 reviews it does.
 
 Low-effort reports aren't new: "X doesn't work", no logs, no details. AI just makes them
-longer and better looking for the same effort.
+longer and "better" looking for the same effort.
 
 I don't care if a human typed it or a model wrote it. I care if the contributor did the
 work to show it's useful. If they didn't, someone else has to. This also means closing
@@ -139,6 +139,9 @@ stuff that isn't useful so it doesn't accumulate and clutter a working environme
 Then there's the admin side. Procedures meant to make maintaining easier need maintaining
 themselves: accounts, permissions, contribution guidelines, changelogs, moderation. I'd
 love to know how much time a big project spends on that instead of the actual software.
+
+On the other hand, a maintainer can just as easily ignore valid comments or concerns from
+contributors, and essentially become "judge, jury and executioner".
 
 ## Maintenance debt
 
