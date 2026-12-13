@@ -165,7 +165,9 @@ themselves: accounts, permissions, contribution guidelines, changelogs, moderati
 love to know how much time a big project spends on that instead of the actual software.
 
 On the other hand, a maintainer can just as easily ignore valid comments or concerns from
-contributors, and essentially become "judge, jury and executioner".
+contributors, and essentially become "judge, jury and executioner" or ignore everything.
+
+Not talking about `pacman` here, just generally.
 
 ## Maintenance debt
 
