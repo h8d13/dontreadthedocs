@@ -144,7 +144,7 @@ For me, `makepkg` being Bash is a good thing. But hey, who am I to say.
 
 **Building and uploading sit upstream** of the tools users install with; this hierarchy
 is as important as any one tool in it. [ALPM](https://gitlab.archlinux.org/archlinux/alpm/alpm)
-already lays its crates out this way:
+already lays its crates out this way (but mindmaps make this confusing):
 
 ```mermaid
 mindmap
