@@ -16,7 +16,7 @@ introduced by another maintainer, and a well-funded Rust implementation of `pacm
 The GitLab one I don't really buy: I got my account two days after asking for it.
 
 One thing he said is particularly sad: database signing.
-He implemented it over a decade ago, and Arch's official repositories still
+He implemented it over a decade ago, and the official repositories still
 don't use it. Packages are signed, the databases
 describing them are not. That leaves room for a
 [malicious mirror](https://www2.cs.arizona.edu/~jhh/papers/ccs08.pdf) to serve an altered
@@ -93,7 +93,7 @@ I don't know enough about the
 [funded Rust implementation](https://www.sovereign.tech/tech/arch-linux-package-management)
 Allan referred to (€562,800 over 2024 and 2025) to judge it.
 
-But let's say you have money to improve package management on Arch. Fund a new
+But let's say you have money to improve package management. Fund a new
 implementation, or fund the existing one?
 
 A rewrite has a clear deliverable. The existing one... "`pacman` still works"?
@@ -141,6 +141,46 @@ There is a rust equivalent being built
 research repo listing
 [flaws in `makepkg`](https://codeberg.org/Nukesor/justpkg-research/src/branch/main/Makepkg-Flaws).
 For me, `makepkg` being Bash is a good thing. But hey, who am I to say.
+
+**Building and uploading sit upstream** of the tools users install with; this hierarchy
+is as important as any one tool in it. [ALPM](https://gitlab.archlinux.org/archlinux/alpm/alpm)
+already lays its crates out this way:
+
+```mermaid
+mindmap
+  root((ALPM))
+    📂 Source
+      📄 PKGBUILD
+      📄 .SRCINFO
+      📚️ alpm-pkgbuild
+      ⌨️/📚️ alpm-srcinfo
+    📦 Package
+      📄 .BUILDINFO
+      📄 .INSTALL
+      📄 .MTREE
+      📄 .PKGINFO
+      ⌨️/📚️ alpm-buildinfo
+      ⌨️/📚️ alpm-mtree
+      📚️ alpm-package
+      ⌨️/📚️ alpm-pkginfo
+      ⌨️/📚️ alpm-soname
+    🗄️ Repository
+      📄 desc
+      📄 files
+      ⌨️/📚️ alpm-repo-db
+    🗄️ Package Management
+      📄 desc
+      📄 files
+      ⌨️/📚️ alpm-db
+    ✅️ Linting
+      ⌨️/📚️ alpm-lint
+    💬 Language bindings
+      🐍 python-alpm
+    🛠️ Utils
+      📚️ alpm-common
+      📚️ alpm-compress
+      📚️ alpm-parsers
+```
 
 ## Contributions
 
