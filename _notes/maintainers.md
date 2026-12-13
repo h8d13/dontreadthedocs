@@ -77,8 +77,7 @@ From the
 > I also have not had an Arch install in a few years! All pacman development has been
 > done in a WSL instance, which is surprisingly good.
 
-To me this is a **large issue**. The main developer of Arch's package manager doesn't
-run Arch.
+To me this is a **large issue**. The main developer doesn't run Arch.
 
 Dogfooding to me comes from passion: you use your project every day because you care
 about it. Once that's gone, no surprise the motivation goes with it.
