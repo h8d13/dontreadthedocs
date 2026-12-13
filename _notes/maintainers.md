@@ -1,7 +1,7 @@
 ---
 date: 2026-12-13
 title: Maintainers
-description: Developer time is the scarce resource.
+description: Time is the only resource.
 tags: [arch]
 ---
 
