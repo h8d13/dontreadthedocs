@@ -182,7 +182,9 @@ As SebastianLarsdatter put it on Reddit, developer time:
 on master that were not in users' hands. I practically begged for a release in September.
 And since then has been close to nothing, not a
 [single commit](https://github.com/archlinux/archinstall/commits/master) since early
-October. Discussion [here](https://github.com/archlinux/archinstall/issues/4779)
+October.
+
+Discussion [here](https://github.com/archlinux/archinstall/issues/4779).
 
 When a feature does land, it is not discussed enough or checked so that it will be
 "perennial". Meaning it then needs to be reworked...
