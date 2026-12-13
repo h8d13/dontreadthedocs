@@ -46,7 +46,7 @@ money into rewriting it while my own issues sit open?
 
 Then again, how long are downstream devs supposed to wait? Being free to go build an
 alternative is kind of the whole point of free software. And merging these fixes...
-is a logical next step to making the existing project better.
+is a logical next step to making `pacman` better.
 
 ## Maintaining software
 
@@ -94,9 +94,9 @@ I don't know enough about the
 Allan referred to (€562,800 over 2024 and 2025) to judge it.
 
 But let's say you have money to improve package management. Fund a new
-implementation, or fund the existing one?
+implementation, or the current one?
 
-A rewrite has a clear deliverable. The existing one... "`pacman` still works"?
+A rewrite has a clear deliverable. The existing one... "does `pacman` still work"?
 
 A rewrite also gets a lot for free. In `puck` you can do differential testing against the
 C implementation: when unsure how something should behave, I just check what `pacman`
