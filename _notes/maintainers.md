@@ -20,9 +20,7 @@ He implemented it over a decade ago, and Arch's official repositories still
 don't use it. Packages are signed, the databases
 describing them are not. That leaves room for a
 [malicious mirror](https://www2.cs.arizona.edu/~jhh/papers/ccs08.pdf) to serve an altered
-database: hold back updates, or point to older (still signed) vulnerable packages.
-Signing alone wouldn't stop every rollback (an old signed database is still signed), but
-it would stop altering one.
+database.
 
 A security feature just sitting there...
 
