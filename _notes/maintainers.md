@@ -21,6 +21,8 @@ don't use it. Packages are signed, the databases
 describing them are not. That leaves room for a
 [malicious mirror](https://www2.cs.arizona.edu/~jhh/papers/ccs08.pdf) to serve an altered
 database: hold back updates, or point to older (still signed) vulnerable packages.
+Signing alone wouldn't stop every rollback (an old signed database is still signed), but
+it would stop altering one.
 
 A security feature just sitting there...
 
@@ -38,15 +40,15 @@ works and hasn't been touched in ten years than something that needs fixing ever
 The question is whether it's quiet because it's mature, or because of **the availability
 of its maintainers.**
 
-There were several actual opened pull requests with actual merit (Notably some by
-[FelixOnMars](https://gitlab.archlinux.org/felixonmars))
+There were several dozen open merge requests with genuine merit (amongst others, some by
+Felix Yan, [felixonmars](https://gitlab.archlinux.org/felixonmars)).
 
 Now flip it around. If I'd spent years on `pacman`, how would I feel watching people pour
 money into rewriting it while my own issues sit open?
 
 Then again, how long are downstream devs supposed to wait? Being free to go build an
 alternative is kind of the whole point of free software. And merging these fixes...
-Is a logical next step to making the existing project better.
+is a logical next step to making the existing project better.
 
 ## Maintaining software
 
@@ -84,6 +86,9 @@ To me this is a **large issue**. The main developer doesn't run Arch.
 Dogfooding to me comes from passion: you use your project every day because you care
 about it. Once that's gone, no surprise the motivation goes with it.
 
+Could be the other way around too: losing interest first, then dropping Arch. Either way,
+the two go together.
+
 ## Funding
 
 I don't know enough about the
@@ -95,8 +100,9 @@ implementation, or fund the existing one?
 
 A rewrite has a clear deliverable. The existing one... "`pacman` still works"?
 
-A rewrite also gets a lot for free. In `puck` you can do differential testing against C
-implementation: when unsure how something should behave, I just check what `pacman` does.
+A rewrite also gets a lot for free. In `puck` you can do differential testing against the
+C implementation: when unsure how something should behave, I just check what `pacman`
+does.
 
 That alone is over twenty years of weird edge cases, already found for me.
 
@@ -114,20 +120,30 @@ doesn't currently cover what a user expects. That's
 
 The two remaining pieces, a
 [dependency resolver](https://gitlab.archlinux.org/archlinux/alpm/alpm/-/work_items/194)
-and [local database support](https://gitlab.archlinux.org/archlinux/alpm/alpm/-/work_items/189),
+and
+[local database support](https://gitlab.archlinux.org/archlinux/alpm/alpm/-/work_items/189),
 were picked up in late 2025 and have been open since. New funding came in 2026 (Prototype
 Fund, June to November), but for [`justpkg`](https://gitlab.archlinux.org/dvzrv/justpkg),
 a package build tool, not the user-facing part.
 
 ## Moving `makepkg` and friends
 
-I believe this to be wrongly seated into the `pacman` codebase (along with other
+I believe `makepkg` is misplaced within the `pacman` codebase (along with other
 "modules") that deserve their own appropriate issue/work trackers.
+
+Knowing how to resolve and apply package transactions doesn't mean you should also own
+package building. Related, but different jobs, possibly different people and release
+cycles.
+
+Split up, someone could take over a smaller project they actually understand, without
+first learning all of `pacman`. Which is exactly what helps a project survive its
+maintainer leaving.
 
 There is a rust equivalent being built
 [here](https://gitlab.archlinux.org/dvzrv/justpkg/-/work_items/2) too, with its own
 research repo listing
 [flaws in `makepkg`](https://codeberg.org/Nukesor/justpkg-research/src/branch/main/Makepkg-Flaws).
+For me, `makepkg` being Bash is a good thing. But hey, who am I to say.
 
 ## Contributions
 
@@ -168,8 +184,8 @@ And since then has been close to nothing, not a
 [single commit](https://github.com/archlinux/archinstall/commits/master) since early
 October. Discussion [here](https://github.com/archlinux/archinstall/issues/4779)
 
-When a feature does land it, it not discussed enough or checked so that it will be
-"perrennial". Meaning it needs then to be reworked...
+When a feature does land, it is not discussed enough or checked so that it will be
+"perennial". Meaning it then needs to be reworked...
 
 A feature takes an afternoon. It gets merged, the contributor leaves, and five years later
 someone else is debugging it against a new version of some library. Writing it was the
