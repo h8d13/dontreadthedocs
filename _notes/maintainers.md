@@ -124,7 +124,10 @@ a package build tool, not the user-facing part.
 I believe this to be wrongly seated into the `pacman` codebase (along with other
 "modules") that deserve their own appropriate issue/work trackers.
 
-There is a rust equivalent being built [here](https://gitlab.archlinux.org/dvzrv/justpkg/-/work_items/2) too.
+There is a rust equivalent being built
+[here](https://gitlab.archlinux.org/dvzrv/justpkg/-/work_items/2) too, with its own
+research repo listing
+[flaws in `makepkg`](https://codeberg.org/Nukesor/justpkg-research/src/branch/main/Makepkg-Flaws).
 
 ## Contributions
 
