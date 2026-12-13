@@ -183,15 +183,18 @@ mindmap
 ```
 
 ```mermaid
-flowchart TD
+flowchart LR
   subgraph upstream["Upstream: maintainers"]
+    direction TB
     src["📂 Source"] -- build --> pkg["📦 Package"]
     pkg -- upload --> repo["🗄️ Repository"]
   end
   subgraph infra["Infrastructure"]
+    direction TB
     mirrors["🌐 Mirrors"]
   end
   subgraph downstream["Downstream: users"]
+    direction TB
     pm["🗄️ Package management"] -- install --> sys["💻 System"]
   end
   repo -- mirror --> mirrors
