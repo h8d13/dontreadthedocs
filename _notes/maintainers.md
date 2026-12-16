@@ -252,8 +252,7 @@ When a feature does land, it is not discussed enough or checked so that it will 
 "perennial". Meaning it then needs to be reworked...
 
 A feature takes an afternoon. It gets merged, the contributor leaves, and five years later
-someone else is debugging it against a new version of some library. Writing it was the
-(relatively) cheap part.
+someone else is debugging it. Writing it was the (relatively) cheap part.
 
 So a feature request isn't "just do it": you're asking
 someone to keep it alive, document it, test it, etc.
