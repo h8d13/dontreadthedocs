@@ -24,6 +24,10 @@ database.
 
 A security feature just sitting there...
 
+But anything that gets merged in such a popular project is often a "risk" of breaking an
+existing flow or needing changes somewhere else. Aside, that pressure relies often on a
+single person.
+
 ## Puck
 
 I've been working on [`puck`](https://github.com/h8d13/puck), a Rust port of `pacman`.
