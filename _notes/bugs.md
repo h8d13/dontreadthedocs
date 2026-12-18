@@ -49,8 +49,9 @@ And they are exactly right, in the sense that... That's what LLMs best at.
 
 ### Matching
 
-This pattern matching is not simple scripting/greps: it draws on an understanding of the
-underlying issue (original example(s)) and on a large body of code/writing/...
+This pattern matching is not simple [greps](https://en.wikipedia.org/wiki/Grep): 
+it draws on an understanding of the underlying issue (original example(s)) and 
+where/how/why/when these code paths go in practice.
 
 The benefit here is that you are not asking it to generate a patch, or take action.
 It also implies parsing an amount that is tiresome...
