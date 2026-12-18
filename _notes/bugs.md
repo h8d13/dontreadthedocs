@@ -68,7 +68,9 @@ Humility about our life's work is what effectively increases quality.
 Regardless of how we came to introspect. Regardless of what you decide to keep or act on.
 
 An interesting question for you here is: would models be better if they were trained on
-more "humiliated" code? The postmortem diffs + repros documented.
+more "humiliated" code? The postmortem diffs + repros documented or as I like to call it:
+
+> The itch and the scars
 
 ### Duplicating
 
