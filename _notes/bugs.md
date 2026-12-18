@@ -67,6 +67,9 @@ the flaw is our own: we rarely admit that we make mistakes, too.
 Humility about our life's work is what effectively increases quality.
 Regardless of how we came to introspect. Regardless of what you decide to keep or act on.
 
+An interesting question for you here is: would models be better if they were trained on
+more "humiliated" code? The postmortem diffs + repros documented.
+
 ### Duplicating
 
 The same idea applies to duplication: using [LSH](https://en.wikipedia.org/wiki/Locality-sensitive_hashing),
