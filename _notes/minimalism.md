@@ -2,7 +2,7 @@
 date: 2026-11-03
 title: Minimalism
 description: Theory of Code (1)
-tags: [unix]
+tags: [misc]
 ---
 
 ## Abstract

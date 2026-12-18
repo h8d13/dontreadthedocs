@@ -1,0 +1,101 @@
+---
+date: 2026-12-18
+title: One bug to the next
+description: Theory of Code (2)
+tags: [misc]
+---
+
+## Abstract
+
+As codebases get larger and more complex, there is an interesting phenomenon
+you can observe... The idea is that any bug you find might hint at other similar
+bugs.
+
+<img width="1000" height="625" alt="shocked ant" src="{{ '/assets/media/shocked-ant.jpg' | relative_url }}" />
+
+Right? That's crazy.
+
+This makes for a fun hunt, where one finding may lead to the next.
+
+Unlike [fuzzing](https://en.wikipedia.org/wiki/Fuzzing), there is no push-button technique
+that will mechanically turn up the next candidate. But this is a good use case
+for Artificial Intelligence.
+
+## Variant analysis
+
+This hunt does have a name. The [CodeQL docs](https://codeql.github.com/docs/codeql-overview/about-codeql/#about-variant-analysis)
+put it this way:
+
+> Variant analysis is the process of using a known security vulnerability as a
+> seed to find similar problems in your code.
+
+The classic tooling still expects you to turn that seed into a query, by hand.
+
+The scope here also far exceeds security: any code is subject to variant analysis.
+
+## Setting examples
+
+Say you found an open PR/MR or issue about X or Y subject, perhaps several related ones.
+
+You could theoretically ask an LLM to find similar problems in other code paths...
+
+Have it rank them too: the obvious ones come out on top, and the bottom is mostly
+false positives, over-claims or just intended behaviour. But maybe not all of it?
+
+## Patterns
+
+Often, doubters of AI's capabilities will refer to LLMs as "pattern matchers" or "mirrors".
+And they are exactly right, in the sense that... That's what LLMs best at.
+
+### Matching
+
+This pattern matching is not simple scripting/greps: it draws on an understanding of the
+underlying issue (original example(s)) and on a large body of code/writing/...
+
+The benefit here is that you are not asking it to generate a patch, or take action.
+
+You are only identifying **one of your own weaknesses** and realising it could exist
+in several places unbeknownst to you. Yet, even when we know the material extensively,
+the flaw is our own: we rarely admit that we make mistakes, too.
+
+### Duplicating
+
+The same idea applies to duplication: using [LSH](https://en.wikipedia.org/wiki/Locality-sensitive_hashing),
+you can find patterns of "waste" that can benefit from abstraction.
+
+One well-written abstraction (when complexity is high enough) reduces the surface
+in which bugs can live, which brings me to my next point.
+
+### Reducing
+
+Once you have several variants, don't just patch them one by one. Fix the root cause
+so that the same mistake cannot be made again: a lint rule that rejects it, a type that
+can't express it, an API that no longer allows it.
+
+Because we do make the same mistake twice.
+
+[Project Zero](https://projectzero.google/2022/06/2022-0-day-in-wild-exploitationso-far.html)
+counted 18 zero-days exploited in the wild in the first half of 2022: at least nine were
+variants of bugs that had already been patched. But again, this illustrates a larger point
+that is not specific to security.
+
+## Repassage
+
+When doing something or going over material, our brains make __odd__ connections that are
+hard to explain to anyone. A lot of what we know is [tacit](https://en.wikipedia.org/wiki/Tacit_knowledge):
+we know more than we can tell.
+
+A solution you previously used almost fits a new pattern, so you reuse it and adjust what
+doesn't fit: [case-based reasoning](https://en.wikipedia.org/wiki/Case-based_reasoning),
+done without even thinking about it.
+
+The trap is that a familiar solution can also stop you from seeing a better one (the
+[Einstellung effect](https://en.wikipedia.org/wiki/Einstellung_effect)), which is how the
+same mistake can end up in several places.
+
+## Conclusion
+
+We are pattern matchers too: that's how the mistake spread, and how one gets found.
+Be curious about the seed, and make it impossible to repeat.
+
+---
