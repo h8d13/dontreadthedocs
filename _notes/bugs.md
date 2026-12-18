@@ -53,6 +53,7 @@ This pattern matching is not simple scripting/greps: it draws on an understandin
 underlying issue (original example(s)) and on a large body of code/writing/...
 
 The benefit here is that you are not asking it to generate a patch, or take action.
+It also implies parsing an amount that is tiresome...
 
 You are only identifying **one of your own weaknesses** and realising it could exist
 in several places unbeknownst to you. Yet, even when we know the material extensively,
