@@ -99,4 +99,7 @@ same mistake can end up in several places.
 We are pattern matchers too: that's how the mistake spread, and how one gets found.
 Be curious about the seed, and make it impossible to repeat.
 
+I tend to stay away from the subject of AI, but I thought it was interesting
+from the point of view of how we function and malfunction, and how we use it as a tool.
+
 ---
