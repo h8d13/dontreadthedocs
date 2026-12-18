@@ -42,6 +42,10 @@ You could theoretically ask an LLM to find similar problems in other code paths.
 Have it rank them too: the obvious ones come out on top, and the bottom is mostly
 false positives, over-claims or just intended behaviour. But maybe not all of it?
 
+Wittgenstein's [rule-following paradox](https://en.wikipedia.org/wiki/Rule-following_paradox)
+applies here: no example tells you which rule it is an example of. One seed fits many
+patterns, which is why several related ones help.
+
 ## Patterns
 
 Often, doubters of AI's capabilities will refer to LLMs as "pattern matchers" or "mirrors".
@@ -69,7 +73,10 @@ The same idea applies to duplication: using [LSH](https://en.wikipedia.org/wiki/
 you can find patterns of "waste" that would benefit from abstraction.
 
 One well-written abstraction (when complexity is high enough) reduces the surface
-where bugs can live, which brings me to my next point.
+where bugs can live, but it also centralises the mistakes... Duplicated code at least
+lets its copies be wrong independently.
+
+Which brings me to my next point.
 
 ### Reducing
 
