@@ -65,7 +65,7 @@ in several places unbeknownst to you. Yet, even when we know the material extens
 the flaw is our own: we rarely admit that we make mistakes, too.
 
 Humility about our life's work is what effectively increases quality.
-Regardless of how we came to introspect.
+Regardless of how we came to introspect. Regardless of what you decide to keep or act on.
 
 ### Duplicating
 
