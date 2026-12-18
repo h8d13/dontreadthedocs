@@ -45,20 +45,23 @@ false positives, over-claims or just intended behaviour. But maybe not all of it
 ## Patterns
 
 Often, doubters of AI's capabilities will refer to LLMs as "pattern matchers" or "mirrors".
-And they are exactly right, in the sense that... That's what LLMs best at.
+And they are exactly right, in the sense that... That's what LLMs are best at.
 
 ### Matching
 
-This pattern matching is not simple [greps](https://en.wikipedia.org/wiki/Grep): 
-it draws on an understanding of the underlying issue (original example(s)) and 
-where/how/why/when these code paths go in practice.
+This pattern matching is not simple [greps](https://en.wikipedia.org/wiki/Grep):
+it draws on an understanding of the underlying issue (original example(s)) and
+where/how/why/when these code paths run in practice.
 
 The benefit here is that you are not asking it to generate a patch, or take action.
-It also implies parsing an amount that is tiresome...
+It also implies parsing an amount of code that is tiresome...
 
 You are only identifying **one of your own weaknesses** and realising it could exist
 in several places unbeknownst to you. Yet, even when we know the material extensively,
 the flaw is our own: we rarely admit that we make mistakes, too.
+
+Humility about our life's work is what effectively increases quality.
+Regardless of how we came to introspect.
 
 ### Duplicating
 
