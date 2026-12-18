@@ -110,9 +110,12 @@ The trap is that a familiar solution can also stop you from seeing a better one 
 [Einstellung effect](https://en.wikipedia.org/wiki/Einstellung_effect)), which is how the
 same mistake can end up in several places.
 
+Often fixing one location helps the next larger ask, step-by-step.
+
 ## Conclusion
 
 We are pattern matchers too: that's how the mistake spread, and how one gets found.
+
 Be curious about the seed, and make it impossible to repeat.
 
 I tend to stay away from the subject of AI, but I thought it was interesting
