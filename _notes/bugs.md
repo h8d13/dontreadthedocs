@@ -89,7 +89,7 @@ Once you have several variants, don't just patch them one by one. Fix the root c
 so that the same mistake cannot be made again: a lint rule that rejects it, a type that
 can't express it, an API that no longer allows it.
 
-Because we do make the same mistake twice.
+Because we do make the same mistake twice. Being good at something like programming doesn't necessarely mean you are able to spot patterns of issues within your own code.
 
 [Project Zero](https://projectzero.google/2022/06/2022-0-day-in-wild-exploitationso-far.html)
 counted 18 zero-days exploited in the wild in the first half of 2022: at least nine were
