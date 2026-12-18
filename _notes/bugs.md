@@ -18,7 +18,7 @@ Right? That's crazy.
 This makes for a fun hunt, where one finding may lead to the next.
 
 Unlike [fuzzing](https://en.wikipedia.org/wiki/Fuzzing), there is no push-button technique
-that will mechanically turn up the next candidate. But this is a good use case
+that will mechanically turn up another candidate. But this is a good use case
 for Artificial Intelligence.
 
 ## Variant analysis
@@ -35,7 +35,7 @@ The scope here also far exceeds security: any code is subject to variant analysi
 
 ## Setting examples
 
-Say you found an open PR/MR or issue about X or Y subject, perhaps several related ones.
+Say you found an open PR/MR or issue about X or Y, perhaps several related ones.
 
 You could theoretically ask an LLM to find similar problems in other code paths...
 
@@ -66,10 +66,10 @@ Regardless of how we came to introspect.
 ### Duplicating
 
 The same idea applies to duplication: using [LSH](https://en.wikipedia.org/wiki/Locality-sensitive_hashing),
-you can find patterns of "waste" that can benefit from abstraction.
+you can find patterns of "waste" that would benefit from abstraction.
 
 One well-written abstraction (when complexity is high enough) reduces the surface
-in which bugs can live, which brings me to my next point.
+where bugs can live, which brings me to my next point.
 
 ### Reducing
 
@@ -81,13 +81,13 @@ Because we do make the same mistake twice.
 
 [Project Zero](https://projectzero.google/2022/06/2022-0-day-in-wild-exploitationso-far.html)
 counted 18 zero-days exploited in the wild in the first half of 2022: at least nine were
-variants of bugs that had already been patched. But again, this illustrates a larger point
-that is not specific to security.
+variants of bugs that had already been patched. But again, this illustrates something larger,
+not specific to security.
 
 ## Repassage
 
-When doing something or going over material, our brains make __odd__ connections that are
-hard to explain to anyone. A lot of what we know is [tacit](https://en.wikipedia.org/wiki/Tacit_knowledge):
+When doing something or going over material, our brains make _odd_ connections that are
+hard to explain to anyone. Much of this is [tacit](https://en.wikipedia.org/wiki/Tacit_knowledge):
 we know more than we can tell.
 
 A solution you previously used almost fits a new pattern, so you reuse it and adjust what
