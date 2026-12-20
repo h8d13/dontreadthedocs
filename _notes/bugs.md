@@ -115,6 +115,7 @@ Often fixing one location helps the next larger ask, step-by-step.
 ## Conclusion
 
 We are pattern matchers too: that's how the mistake spread, and how one gets found.
+Some programmers prefer the latter, rather than creation.
 
 Be curious about the seed, and make it impossible to repeat.
 
